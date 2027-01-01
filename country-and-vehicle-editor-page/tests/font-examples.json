@@ -7,6 +7,7 @@
     {"file": "countries/GB/fonts/BritishLicencePlate.ttf", "ascent": 900, "descent": -100, "characters": " 0123456789ABCDEFGHIJKLMNOPRSTUVWXYZabcdefghijklmnoprstuvwxyz ", "capitalToJ": 1.0, "A": [618, 56, 0, 562, 800]},
     {"file": "countries/GB/fonts/BritishLicencePlateMotorcycle.ttf", "ascent": 900, "descent": -100, "characters": " 0123456789ABCDEFGHIJKLMNOPRSTUVWXYZabcdefghijklmnoprstuvwxyz ", "capitalToJ": 1.0, "A": [675, 62, 0, 612, 800]},
     {"file": "countries/UA/fonts/UkrainianLicensePlateFont-Regular.ttf", "ascent": 780, "descent": -120, "characters": " 0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvxyz ", "capitalToJ": 1.0, "A": [585, 40, 0, 545, 700]},
+    {"file": "countries/US_CA/fonts/AmericanLicencePlate.ttf", "ascent": 900, "descent": -100, "characters": " .0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ", "capitalToJ": 1.0, "A": [429, 58, 0, 371, 800]},
     {"file": "tests/countries/TEST/fonts/PolishLicencePlate.ttf", "ascent": 900, "descent": -100, "characters": " 0123456789ABCDEFGHIJKLMNOPRSTUVWXYZabcdefghijklmnoprstuvwxyz ", "capitalToJ": 1.0, "A": [600, 65, 0, 535, 800]},
     {"file": "tests/countries/TEST/fonts/PolishLicencePlateReduced.ttf", "ascent": 900, "descent": -100, "characters": " 0123456789ABCDEFGHIJKLMNOPRSTUVWXYZabcdefghijklmnoprstuvwxyz ", "capitalToJ": 1.0, "A": [540, 35, 0, 505, 800]}
   ],
@@ -16,6 +17,7 @@
     {"folder": "countries/DE", "text": "WWW MM 8888", "font": "plate", "field": {"left": 49, "right": 512, "middle": 55, "capitalHeight": 75}, "capitalToJ": 1.0, "squeeze": 0.8707271597265382, "x": [47.0, 96.1961, 145.3922, 194.5883, 212.0028, 261.1989, 310.395, 327.8095, 374.3934, 420.9773, 467.5612], "baseline": 92.5},
     {"folder": "countries/GB", "text": "LA60 TAV", "font": "car", "field": {"left": 22, "right": 498, "middle": 55.5, "capitalHeight": 79}, "capitalToJ": 1.0, "squeeze": 1.0, "x": [35.5522, 96.47, 157.3878, 218.3056, 279.2233, 301.1678, 362.0856, 423.0033], "baseline": 95.0},
     {"folder": "countries/UA", "text": "AC 5170 CC", "font": "plate", "field": {"left": 49, "right": 509, "middle": 56, "capitalHeight": 70}, "capitalToJ": 1.0, "squeeze": 0.9883555808009088, "x": [47.0, 104.6541, 161.6932, 191.2121, 234.2604, 272.0815, 319.281, 367.5567, 397.0755, 454.1146], "baseline": 90.9003},
+    {"folder": "countries/US_CA", "text": "8KQR472", "font": "plate", "field": {"left": 30, "right": 275, "middle": 80, "capitalHeight": 65}, "capitalToJ": 1.0, "squeeze": 1.0, "x": [30.7333, 65.5444, 100.3556, 135.1667, 169.9778, 204.7889, 239.6], "baseline": 112.5},
     {"folder": "tests/countries/TEST", "text": "VP 96633", "font": "plate", "field": {"left": 20, "right": 420, "middle": 57, "capitalHeight": 80}, "capitalToJ": 1.0, "squeeze": 0.9480600750938674, "x": [16.3146, 73.1139, 129.9132, 157.3859, 210.4773, 263.5686, 316.66, 369.7514], "baseline": 97.0}
   ]
 }

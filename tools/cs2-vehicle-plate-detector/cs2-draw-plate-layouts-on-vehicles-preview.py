@@ -1,10 +1,11 @@
-"""Draws the plates of a country on the vehicle meshes, with sizes and places as in the mod.
+"""Draws the plates of a country on the vehicle meshes, with sizes and places as in the mod and wide numbers of the country.
 
 Usage: python cs2-draw-plate-layouts-on-vehicles-preview.py <country folder> <output.png> <prefab> [<prefab> ...]
        e.g. countries/PL preview.png Car01 Motorbike01
 """
 import json
 import math
+import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -19,10 +20,17 @@ PER_ROW = 8
 CLEARANCE = 0.006  # m, in front of the model's own plate, as in the mod
 SLOTS = {("standard", "front"): "Front", ("standard", "rear"): "Rear", ("narrow", "front"): "NarrowFront",
          ("narrow", "rear"): "NarrowRear", ("motorcycle", "rear"): "Motorcycle"}
-SAMPLES = {"standard": ("WE", "12345"), "narrow": ("W", "1A2"), "motorcycle": ("GE", "037R")}
 
 
-def plate(folder, kind, side):
+def sample_numbers(folder):
+    """One wide number of the country for each kind of plate."""
+    result = subprocess.run(["node", str(Path(__file__).with_name("cs2-write-sample-numbers-of-country.mjs")), str(folder)], capture_output=True, encoding="utf-8")
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip())
+    return json.loads(result.stdout)
+
+
+def plate(folder, kind, side, numbers):
     """The plate at FINE pixels per metre, or None if the country has none for this place."""
     country = json.loads((folder / "country.json").read_text(encoding="utf-8"))
     name = country["slots"].get(SLOTS[kind, side])
@@ -32,8 +40,8 @@ def plate(folder, kind, side):
     image = Image.open(folder / design["background"]).convert("RGBA")
     image = image.resize((round(design["width"] * FINE / 1000), round(design["height"] * FINE / 1000)), Image.LANCZOS)
     for text in design["texts"]:
-        row1, row2 = SAMPLES[kind]
-        write(image, {"number": f"{row1} {row2}", "row1": row1, "row2": row2}[text["show"]], text, folder / country["fonts"][text["font"]]["file"])
+        number = numbers[kind]
+        write(image, number["whole" if text["show"] == "number" else text["show"]], text, folder / country["fonts"][text["font"]]["file"])
     return image
 
 
@@ -50,7 +58,7 @@ def write(image, characters, text, font_file):
     image.paste(text["colour"], (round(centre - ink.width / 2), round(middle - ink.height / 2)), ink)
 
 
-def vehicle(folder, position):
+def vehicle(folder, position, numbers):
     """Front view above rear view; a view without a plate stays empty."""
     prefab = position["prefab"]
     meshes, _ = read_model(prefab, position.get("pdxModId"))
@@ -60,7 +68,7 @@ def vehicle(folder, position):
             continue
         front = side == "front"
         view = render(meshes, front, PPM)
-        image = plate(folder, position["kind"], side)
+        image = plate(folder, position["kind"], side, numbers)
         if image:
             tilt = math.radians(position[side]["tiltUpDegrees"])
             turn = math.radians(position[side].get("turnRightDegrees", 0))  # only makes the plate narrower here, its slight slant is left out
@@ -77,7 +85,7 @@ def vehicle(folder, position):
 def draw(folder, out, positions):
     """One picture of all vehicles. positions: entries with places of their own."""
     with ProcessPoolExecutor(4) as pool:
-        columns = list(pool.map(vehicle, [Path(folder)] * len(positions), positions))
+        columns = list(pool.map(vehicle, [Path(folder)] * len(positions), positions, [sample_numbers(folder)] * len(positions)))
     save_sheet(columns, out)
 
 

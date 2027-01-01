@@ -60,7 +60,7 @@ An author wants a state the mod does not have. They open one of the states in th
 ### Edge Cases
 
 - **Long own plates**: 106 of the 337 entries with places of their own belong to models whose own plate was measured wider than 400 mm, usually about 520 mm. It stays visible beside ours, about 11 cm on each side, e.g. Golf '21 and Octavia. This is accepted and named in the description.
-- **Higher than the room**: the places are made for plates up to 114 mm high. American ones reach 19 mm further up and down. The body of some vehicles hides up to 17 mm at the upper and 14 mm at the lower edge, so nothing but blank border may be there. Where a plate goes into the body or covers a light, the vehicle is listed. Its place is changed only after separate approval, because it counts for all countries.
+- **Higher than the room**: the places are made for plates up to 114 mm high. American ones reach 19 mm further up and down. The body of some vehicles hides up to 17 mm at the upper and 15 mm at the lower edge, so nothing but blank border may be there. Where a plate goes into the body or covers a light, the vehicle is listed. Its place is changed only after separate approval, because it counts for all countries.
 - **Vehicles with narrow plates** get the same plate as all others: 305 mm is the width of their room.
 - **Florida, front**: models with an own plate in front keep showing it.
 - **A player's folder with the same code** (e.g. `US_CA`): the built-in state goes first and the options report the folder, as for every country.
@@ -99,7 +99,7 @@ An author wants a state the mod does not have. They open one of the states in th
 
   On motorcycles the name of the state and the colours are enough.
 
-  On plates of cars, lettering and drawings MUST keep a margin from the upper and lower edge, as wide as the strip the body of a vehicle can hide: 17 and 14 mm as far as measured ([research R3](research.md)).
+  On plates of cars, lettering and drawings MUST keep a margin from the upper and lower edge, as wide as the strip the body of a vehicle can hide: 17 and 15 mm as far as measured ([research R3](research.md)).
 - **FR-007**: A drawing between the characters MUST NOT be taken for a character from close up.
 - **FR-008**: Plates MUST have no validation stickers, as in all countries of the mod.
 - **FR-009**: The four states MUST share one typeface that looks like the characters of American plates. The small differences between the states are left out.
@@ -150,7 +150,7 @@ An author wants a state the mod does not have. They open one of the states in th
 | States of this specification | California, Texas, New York, Florida | The four with the most people, easy to recognise; Florida also shows plates only at the back | About ten states |
 | Releases | California alone first, the other three states and the trial of an own state in a second release | Fastest and simplest way to players; no outlines, no question about a country without front plates, one finding on rights | All four states in one release |
 | Vehicles with long own plates | Accept what stays visible at the sides | Keeps the true size | Dark base of 520 mm under every American plate; no plates on these vehicles |
-| Places where the body hides a strip of the higher plate (65 of 609) | No place is moved; lettering and drawings keep 17 mm from the upper and 14 mm from the lower edge | Only blank border is hidden, and the plates of other countries stay where they are | Moving 49 places up or down, or 41 outwards, for all countries |
+| Places where the body hides a strip of the higher plate (65 of 609) | No place is moved; lettering and drawings keep 17 mm from the upper and 15 mm from the lower edge | Only blank border is hidden, and the plates of other countries stay where they are | Moving 49 places up or down, or 41 outwards, for all countries |
 
 ## Out of Scope
 
@@ -165,7 +165,7 @@ An author wants a state the mod does not have. They open one of the states in th
 - The mod accepts plates of this size already; the guide calls them larger than the room. Not yet seen in the game.
 - The share of the two Californian forms is a guess. The new form began in 2026, so about one vehicle in ten is assumed to have it.
 - California, New York and Texas require front plates, Florida does not (Wikipedia, read 2027-01-01).
-- The version after 1.0.1 carries California; a later one, not fixed yet, the rest.
+- Version 1.0.1 carries California (decided on 2027-01-02); a later one, not fixed yet, the rest.
 
 ## Sources
 

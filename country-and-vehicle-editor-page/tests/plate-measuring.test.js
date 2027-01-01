@@ -2,7 +2,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bodyOf, checkPlace, measurePlace } from '../src/vehicle-models/plate-measuring.js';
+import { bodyOf, checkPlace, hiddenStrips, measurePlace } from '../src/vehicle-models/plate-measuring.js';
 import { box } from './make-vehicle-package.js';
 
 const degrees = angle => angle * Math.PI / 180;
@@ -76,4 +76,46 @@ test('warnings', () => {
   assert.deepEqual(warnings(bodyFrom(car), { ...place, x: 0.8 }), ['noBody', 'tooWide']);
   assert.deepEqual(warnings(bodyFrom(car), { ...place, side: 'rear', z: -2 }), []);
   assert.deepEqual(warnings(bodyFrom(car), { ...place, y: 5 }), ['noBody']);
+});
+
+test('a plate of another size: the warnings change only if the size is given', () => {
+  const place = { side: 'front', kind: 'standard', x: 0, y: 0.5, z: 2, tilt: 0 };
+  // A bar above the usual plate, which ends at 0.557; one of 152 mm ends at 0.576.
+  const body = bodyFrom(car, box([-1, 0.565, 2], [1, 0.7, 2.02]));
+  assert.deepEqual(warnings(body, place), []);
+  assert.deepEqual(checkPlace(body, place, [0.305, 0.152]).map(({ warning }) => warning), ['covered']);
+  assert.deepEqual(checkPlace(body, place, [0.520, 0.114]), []);
+});
+
+test('hidden strips: measured at both edges, on the plate as the mod draws it', () => {
+  const size = [0.305, 0.152];
+  const place = { side: 'front', kind: 'standard', x: 0, y: 0.5, z: 2, tilt: 0 };
+  const strips = (body, where = place) => { const { top, bottom } = hiddenStrips(body, where, size); return [Math.round(top), Math.round(bottom)]; };
+  assert.deepEqual(strips(bodyFrom(car)), [0, 0]);
+  const above = bodyFrom(car, box([-1, 0.564, 2], [1, 0.7, 2.02]));
+  assert.deepEqual(strips(above), [12, 0]);
+  assert.deepEqual(strips(bodyFrom(car, box([-1, 0.3, 2], [1, 0.433, 2.02]))), [0, 9]);
+  assert.deepEqual(strips(bodyFrom(car, box([-1, 0.564, 2], [1, 0.7, 2.005]))), [0, 0], 'less than the plate stands in front');
+  assert.deepEqual(strips(bodyFrom(car, box([-0.002, 0.3, 2], [0.002, 0.7, 2.02]))), [0, 0], 'a thin upright bar');
+  // The rear is seen from behind; the usual size does not reach the bar.
+  const behind = bodyFrom(car, box([-1, 0.564, -2.02], [1, 0.7, -2]));
+  assert.deepEqual(strips(behind, { ...place, side: 'rear', z: -2 }), [12, 0]);
+  assert.deepEqual(hiddenStrips(above, place), { top: 0, bottom: 0 });
+});
+
+test('hidden strips: a narrow bar between two rows of checkPlace is found', () => {
+  const place = { side: 'front', kind: 'standard', x: 0, y: 0.5, z: 2, tilt: 0 };
+  // Rows of checkPlace lie at 0.571 and 0.55325 on a plate of 152 mm.
+  const body = bodyFrom(car, box([-1, 0.5605, 2], [1, 0.5635, 2.02]));
+  assert.deepEqual(checkPlace(body, place, [0.305, 0.152]), []);
+  assert.equal(Math.round(hiddenStrips(body, place, [0.305, 0.152]).top), 15);
+});
+
+test('hidden strips: tilted and turned plates', () => {
+  const leant = measurePlace(bodyFrom(leaning(20)), { side: 'front', kind: 'standard', x: 0, y: 0.5 });
+  assert.deepEqual(hiddenStrips(bodyFrom(leaning(20)), { side: 'front', kind: 'standard', ...leant }, [0.305, 0.152]), { top: 0, bottom: 0 });
+  const [s, c] = [Math.sin(degrees(18)), Math.cos(degrees(18))];
+  const shape = { ...car, points: car.points.map(([x, y, z]) => [x * c + z * s, y, z * c - x * s]) };
+  const found = measurePlace(bodyFrom(shape), { side: 'front', kind: 'narrow', x: 2 * s, y: 0.5, turn: 18 });
+  assert.deepEqual(hiddenStrips(bodyFrom(shape), { side: 'front', kind: 'narrow', ...found }, [0.305, 0.152]), { top: 0, bottom: 0 });
 });

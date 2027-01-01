@@ -42,7 +42,7 @@ Millimetres, from the top left corner. Values to start from; the pictures decide
 
 On motorcycle plates only the name of the state is drawn, in the same colours.
 
-**Margin**: on car plates, lettering and drawings keep 17 mm from the upper and 14 mm from the lower edge, because the body of some vehicles hides that much. The size check confirms or corrects both values ([research R3](research.md)).
+**Margin**: on car plates, lettering and drawings keep 17 mm from the upper and 15 mm from the lower edge, because the body of some vehicles hides that much. Measured in all places on 2027-01-01, with one exception ([research R3](research.md)).
 
 Pictures have 2 pixels per millimetre and a surface picture each, as in the other countries. Names: `UsCaCar`, `UsCaMotorcycle` and so on.
 

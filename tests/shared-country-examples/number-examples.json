@@ -25,6 +25,10 @@
     {"country": "countries/UA", "changes": [], "home": null, "seed": 8, "vehicle": "Motorbike01", "kind": "motorcycle", "whole": "KAOK 5807", "row1": "KAOK", "row2": "5807"},
     {"country": "countries/GB", "changes": [], "home": null, "seed": 5, "vehicle": "Car01", "kind": "standard", "whole": "LA60 TAV", "row1": "LA60", "row2": "TAV"},
     {"country": "countries/DE", "changes": [], "home": null, "seed": 5, "vehicle": "Car01", "kind": "standard", "whole": "B BG 254", "row1": "B", "row2": "BG 254"},
-    {"country": "tests/countries/TEST", "changes": [], "home": null, "seed": 5, "vehicle": "Car01", "kind": "standard", "whole": "VP 96633", "row1": "VP", "row2": "96633"}
+    {"country": "tests/countries/TEST", "changes": [], "home": null, "seed": 5, "vehicle": "Car01", "kind": "standard", "whole": "VP 96633", "row1": "VP", "row2": "96633"},
+    {"country": "countries/US_CA", "changes": [], "home": null, "seed": 0, "vehicle": "Car01", "kind": "standard", "whole": "9JVS057", "row1": "9JVS057", "row2": ""},
+    {"country": "countries/US_CA", "changes": [], "home": null, "seed": 4, "vehicle": "Bus01", "kind": "standard", "whole": "5CJS329", "row1": "5CJS329", "row2": ""},
+    {"country": "countries/US_CA", "changes": [], "home": null, "seed": 5, "vehicle": "MuscleCar01", "kind": "narrow", "whole": "904AFD1", "row1": "904AFD1", "row2": ""},
+    {"country": "countries/US_CA", "changes": [], "home": null, "seed": 0, "vehicle": "Motorbike01", "kind": "motorcycle", "whole": "13J0583", "row1": "13J0583", "row2": ""}
   ]
 }

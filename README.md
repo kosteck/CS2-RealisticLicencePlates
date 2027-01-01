@@ -4,8 +4,9 @@ A mod for Cities: Skylines II that gives vehicles realistic licence plates.
 
 - Plates on about 390 vehicles, each version counted: 61 of the game and the rest from 152 mods. Front and rear; trailers and two-wheelers have one at the back. The props the mod Find It makes of them have plates too. See the [list of vehicles](docs/supported-vehicles.md).
 - Every vehicle has its own number, made by the rules of the chosen country. It stays the same after saving and loading, and nothing is stored in the city.
-- Countries: Poland, Germany, the United Kingdom, Ukraine and the fictional Chirperland (two designs). See the [list of countries](docs/supported-countries.md).
-- In the options you choose the country and the home region that most vehicles come from. Both take effect in the running city.
+- Countries: Poland, Germany, the United Kingdom, Ukraine, California (USA) and the fictional Chirperland (two designs). See the [list of countries](docs/supported-countries.md).
+- The plates of California have the American size, 305 x 152 mm. Models with a long plate of their own, mostly European ones, still show it at both sides.
+- In the options you choose the country and, where there is one, the home region that most vehicles come from. Both take effect in the running city.
 - You can add more vehicles and your own country without programming, in the **RLP Editor** (Realistic Licence Plates Editor). Changes can be reloaded in the running city; after a change to vehicles this can take a minute or more.
 
 Published on Paradox Mods: [Realistic Licence Plates (WE Module)](https://mods.paradoxplaza.com/mods/175678/Windows).

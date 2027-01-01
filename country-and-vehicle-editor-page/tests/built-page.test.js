@@ -68,13 +68,15 @@ for (const folder of [...BUILT_IN.map(code => 'countries/' + code), 'tests/count
 }
 
 for (const folder of BUILT_IN) test(`countries/${folder}: no number is squeezed much, not even one with a long code`, () => {
+  // FR-004 and SC-002 of specification 006: the font of the American plates is made for their size.
+  const isSqueezed = squeeze => folder.startsWith('US_') ? squeeze < 1 : squeeze <= 0.85;
   const { country, lists, fonts, forbidden } = checkCountry({ files: readFolder('countries/' + folder), folder, schema: SCHEMA });
   const maker = new NumberMaker(country, lists, forbidden);
   for (const slot of SLOTS) for (let seed = 0; seed < 65536; seed += 97) {
     const number = maker.make(seed, 'Car01', KIND_OF_SLOT[slot]);
     for (const text of country.designs[country.slots[slot]].texts) {
       const shown = number[{ number: 'whole' }[text.show] ?? text.show];
-      assert.ok(placeText(fonts.get(text.font), shown, text, country.fonts[text.font].capitalToJ).squeeze > 0.85, `${slot}: ${shown}`);
+      assert.ok(!isSqueezed(placeText(fonts.get(text.font), shown, text, country.fonts[text.font].capitalToJ).squeeze), `${slot}: ${shown}`);
     }
   }
 });

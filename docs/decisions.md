@@ -24,7 +24,7 @@ The decisions that explain why the code and the data look as they do. Newer ones
 | British plates: white in front, yellow at the back, no side band; narrow plates show short older numbers | The current format does not fit narrow plates | - | 2026-12-28 |
 | Chirperland, the fictional country, has two designs and carries the hexagon of the game's logo | Recognisable at once. The emblem is not under our licence and can be replaced in one generator ([specification 004](../specs/004-chirperland-fictional-country/spec.md)) | An emblem of our own; a dark plate | 2026-12-29 |
 | Each state of the USA is a country of its own; California comes first, then Texas, New York and Florida ([specification 006](../specs/006-usa-state-plates/spec.md)) | No change of program and format. Vehicles of several states in one city may follow with the mix of countries | One country with several states; one made-up plate for the whole USA | 2027-01-01 |
-| Plates higher than the room of a place keep a blank margin; the places are not moved for them. American plates: 17 mm at the upper edge, 14 mm at the lower one | A place counts for all countries, and moving it would uncover the plates of some models | Moving the places for the sake of one size | 2027-01-01 |
+| Plates higher than the room of a place keep a blank margin; the places are not moved for them. American plates: 17 mm at the upper edge, 15 mm at the lower one | A place counts for all countries, and moving it would uncover the plates of some models | Moving the places for the sake of one size | 2027-01-01 |
 | A background without a surface picture gets a neutral one from the page | Write Everywhere would fill in zeros | - | 2026-12-29 |
 
 ## Vehicles

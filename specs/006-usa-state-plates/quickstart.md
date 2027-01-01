@@ -22,9 +22,18 @@ Size on all vehicles (*new*):
 
     node tools/cs2-vehicle-plate-detector/cs2-check-plate-size-of-country-on-vehicles.mjs countries/US_CA
 
-- [ ] The list names every place where the body comes out through the plate, with the strip it hides. Trial of 2027-01-01: 65 places on 60 vehicles
-- [ ] The strips are not wider than the margin in [data-model.md](data-model.md); on the pictures only blank border is hidden
-- [ ] Pictures of all vehicles with plates: no light covered, nothing hangs in the air; exceptions are listed here
+- [x] The list names every place where the body comes out through the plate, with the strip it hides. 2027-01-01: worse than with the usual size in 149 places; the 65 of the trial are among them
+- [x] The strips are not wider than the margin in [data-model.md](data-model.md); on the pictures only blank border is hidden. One exception below
+- [x] Pictures of all vehicles with plates: no light covered, nothing hangs in the air; exceptions are listed here
+
+Accepted by the maintainer on 2027-01-02, with the look of the plates (pictures of all 617 places on 339 vehicles). Exceptions:
+
+| Vehicle | What is seen |
+|---|---|
+| Ferrari LaFerrari (157188), rear | the body hides 26 mm at the upper edge, and with it the top of the word "California" |
+| NA_Ambulance01, rear | about 11 % of the plate reaches below the body |
+
+No light is covered as far as the pictures show; models of the game have no colours there.
 
 In the RLP Editor (second release):
 
@@ -40,8 +49,10 @@ On a copy of the save, one round for each release; the build is installed by the
 - [ ] B. A car, a car with narrow plates (MuscleCar01), a truck, a bus, a motorcycle; front and rear have the same number
 - [ ] C. Poland, California, Poland in the running city: the plates change without a restart, the Polish numbers are the ones from before
 - [ ] D. The name of the state can be read at the closest view (SC-007)
-- [ ] E. Some vehicles from the list of problem places, and Golf '21 or Octavia with their long own plates
+- [ ] E. Ferrari LaFerrari and NA_Ambulance01 from behind, Car06 and a Citaro bus from behind (a strip of blank border is hidden), and Golf '21 or Octavia with their long own plates
 - [ ] F. At night; the log has no errors
+
+**Round of 2027-01-02** (game 1.7, Write Everywhere 2.2.1227.0, version 1.0.1 with California): reported as tested by the maintainer, without remarks on single points. The log of the last start agrees: California is listed and chosen in the running city, its images and font are loaded, no warning and no error. The log does not show point C to its end (back to the first country) and no image that could not be written.
 
 ### Second release: Texas, New York, Florida
 

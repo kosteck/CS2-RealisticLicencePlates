@@ -14,7 +14,9 @@ Needs Node.js 24 (`npm --prefix country-and-vehicle-editor-page ci` in the repos
 | `cs2-list-playset-road-vehicles.mjs` | `work/road-vehicles.csv` (local paths, not in git) |
 | `cs2-detect-vehicle-plate-positions.mjs` | `vehicle-plate-positions/detected-vehicle-plates.csv` |
 | `cs2-draw-detected-plates-contact-sheet.py` | `work/detected-plates-<n>.png`, detected areas in red |
-| `cs2-draw-plate-layouts-on-vehicles-preview.py` | preview of a country's plates on models |
+| `cs2-draw-plate-layouts-on-vehicles-preview.py` | preview of a country's plates on models, with numbers of that country |
+| `cs2-check-plate-size-of-country-on-vehicles.mjs` | how the plates of a country, in their own size, fit all vehicles with positions: what the body hides at the upper and lower edge, and places without a body behind. Also `artifacts/cs2-rlp-plate-size-check-<country>.json` |
+| `cs2-write-sample-numbers-of-country.mjs` | JSON on the standard output: the widest of 200 numbers of a country for each kind of plate, for that preview |
 | `cs2-draw-vanilla-vehicles-height-grid.py` | vanilla vehicles with a height scale, for choosing plate heights |
 | `cs2-make-page-of-vehicles-with-and-without-plates.py` | `artifacts/cs2-vehicles-with-and-without-plates.html` (playset data, not in git): all mods with road vehicles on Paradox Mods, with or without plates, in or out of a playset; IDs can be picked and copied, unwanted mods hidden, one by one or all selected at once (both lists are kept in the browser). Reads the public list of Paradox Mods with `cs2_paradox_mods_vehicle_catalogue.py`, at most once a day (`--refresh`: now). Uses `detected-vehicle-plates.csv` as it is; run the detector for newer mods |
 | `cs2-write-vanilla-vehicle-model-ids.mjs` | `vehicle-plate-positions/vanilla-vehicle-model-ids.json`: which vehicle of the game a model belongs to, for mods that repaint one (Node.js) |

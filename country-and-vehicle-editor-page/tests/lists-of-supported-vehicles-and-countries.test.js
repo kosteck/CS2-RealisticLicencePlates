@@ -14,7 +14,7 @@ test('the lists hold every entry that is a vehicle, and every country', () => {
   const { 'docs/supported-vehicles.md': vehicles, 'docs/supported-countries.md': countries } = listsAndNumbers();
   const entries = JSON.parse(read('vehicle-plate-positions/vehicle-plate-positions.json')).vehicles.filter(({ prefab, plates }) => plates !== false && !/_?Prop\d*$/.test(prefab));
   for (const { prefab, pdxModId } of entries) assert.ok(vehicles.includes(pdxModId ? `/mods/${pdxModId}/Windows)` : `\`${prefab}\``), prefab);
-  for (const code of ['PL', 'DE', 'GB', 'UA', 'CHIRP', 'CHIRP_BAND']) assert.ok(countries.includes(`\`${code}\``), code);
+  for (const code of ['PL', 'DE', 'GB', 'UA', 'CHIRP', 'CHIRP_BAND', 'US_CA']) assert.ok(countries.includes(`\`${code}\``), code);
 });
 
 test('README and guides name the button in the options as the mod does', () => {

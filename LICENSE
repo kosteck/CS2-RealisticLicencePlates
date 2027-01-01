@@ -34,10 +34,12 @@ cs2-realistic-licence-plates-editor.html:
    plates elsewhere, replace the emblem.
 
 2. Fonts. Each keeps its own licence, whose text lies beside the font:
-   - Polish, British and Chirperland Licence Plate (our own): SIL Open Font
-     License 1.1
+   - Polish, British, Chirperland and American Licence Plate (our own): SIL Open
+     Font License 1.1
    - Ukrainian License Plate Font, by its authors: SIL Open Font License 1.1
    - Source Sans Pro, by Adobe: SIL Open Font License 1.1
+   - Kaushan Script, by Pablo Impallari and Igino Marini (only beside the
+     generator of the pictures): SIL Open Font License 1.1
    - GL-Nummernschild, by Gutenberg Labo: its own terms, see
      GL-Nummernschild-LICENSE.txt
 

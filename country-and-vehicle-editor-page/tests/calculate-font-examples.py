@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 CASES = [
     ("countries/PL", "WD 5LA52"), ("countries/PL", "GA 11111"), ("countries/DE", "WWW MM 8888"),
-    ("countries/GB", "LA60 TAV"), ("countries/UA", "AC 5170 CC"), ("tests/countries/TEST", "VP 96633"),
+    ("countries/GB", "LA60 TAV"), ("countries/UA", "AC 5170 CC"), ("countries/US_CA", "8KQR472"), ("tests/countries/TEST", "VP 96633"),
 ]
 
 

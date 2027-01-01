@@ -40,10 +40,12 @@ Change the generator, never the output:
     python plate-templates/GB-standard/generate-gb-standard-plate-images.py
     python plate-templates/UA-standard/generate-ua-standard-plate-images.py
     python plate-templates/CHIRP-standard/generate-chirp-standard-plate-images.py      (CHIRP and CHIRP_BAND)
+    python plate-templates/US-standard/generate-us-standard-plate-images.py            (all states of the USA)
     python plate-templates/neutral-template/generate-neutral-template-plate-images.py  (start for a new country in the editor)
     python fonts/polish-licence-plate-font/generate-polish-licence-plate-font.py countries/PL/fonts
     python fonts/british-licence-plate-font/generate-british-licence-plate-font.py countries/GB/fonts
     python fonts/chirperland-licence-plate-font/generate-chirperland-licence-plate-font.py countries/CHIRP/fonts      (same for CHIRP_BAND)
+    python fonts/american-licence-plate-font/generate-american-licence-plate-font.py countries/US_CA/fonts
 
 After a change to the data of a country, make the checksums of the shared examples anew:
 
@@ -62,6 +64,10 @@ Which vehicle of the game a model belongs to, for the RLP Editor (`vanilla-vehic
 List of vehicles with and without plates, by playset (into `artifacts/`):
 
     python tools/cs2-vehicle-plate-detector/cs2-make-page-of-vehicles-with-and-without-plates.py
+
+How the plates of a country, in their own size, fit all vehicles with positions; for plates higher than 114 mm (also into `artifacts/`):
+
+    node tools/cs2-vehicle-plate-detector/cs2-check-plate-size-of-country-on-vehicles.mjs countries/US_CA
 
 Plates on vehicles of mods, with Claude Code: skill `/cs2-rlp-add-vehicle-plate-positions <Paradox Mods IDs>` (positions are written only after approval).
 

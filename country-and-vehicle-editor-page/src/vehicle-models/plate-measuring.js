@@ -14,6 +14,9 @@ const COVERED = 0.003;               // m; the body may stick out this far (the 
 const NO_BODY = 0.02;                // share of the plate
 const [LOOSE, STEEP] = [0.02, 25];   // m, degrees
 
+const IN_FRONT = 0.006;              // m; the mod draws plates this far in front of their place
+const [STRIP_STEP, STRIP_COLUMNS, STRIP_SHARE] = [0.001, 151, 0.02];  // m; points across; share of a row that may be hidden
+
 const radians = degrees => degrees * Math.PI / 180;
 const rounded = (value, digits) => Number(value.toFixed(digits)) + 0;    // + 0: no -0
 
@@ -123,12 +126,13 @@ export function measurePlace(body, { side, kind, x, y, tilt, turn = 0 }) {
 /**
  * Advice about a place, never a verdict (data-model.md, Warnings).
  * @param {{ side: string, kind: string, x: number, y: number, z: number, tilt: number, turn?: number }} place
+ * @param {number[]} [size]  width and height of the plate in metres, if it is not the usual one of its kind
  * @returns {({ warning: 'covered', millimetres: number, share: number } | { warning: 'noBody', share: number } |
  *   { warning: 'poorFit', millimetres: number, tilt: number } | { warning: 'tooWide' })[]}
  */
-export function checkPlace(body, { side, kind, x, y, z, tilt, turn = 0 }) {
+export function checkPlace(body, { side, kind, x, y, z, tilt, turn = 0 }, size = PLATE_SIZES[kind]) {
   const out = SIDES[side];
-  const [width, tall] = PLATE_SIZES[kind];
+  const [width, tall] = size;
   const [halfWidth, halfTall] = [width / 2 - CHECK_INSET, tall / 2 - CHECK_INSET];
   const seen = turn ? turned(body, x, z, turn, out) : body;
   const triangles = near(seen, x - halfWidth, x + halfWidth, y - halfTall, y + halfTall);
@@ -151,4 +155,43 @@ export function checkPlace(body, { side, kind, x, y, z, tilt, turn = 0 }) {
   for (let i = 0; i < body.length; i += 3) { left = Math.min(left, body[i]); right = Math.max(right, body[i]); }
   if (x - reach < left || x + reach > right) warnings.push({ warning: 'tooWide' });
   return warnings;
+}
+
+/**
+ * How much of a plate the body hides at its edges, looked at much closer than in checkPlace: the plate stands where the mod draws it.
+ * A hidden row counts for the edge it is closer to, and everything between it and that edge counts as hidden too.
+ * @param {{ side: string, kind: string, x: number, y: number, z: number, tilt: number, turn?: number }} place
+ * @param {number[]} [size]  width and height of the plate in metres
+ * @returns {{ top: number, bottom: number }}  millimetres on the plate
+ */
+export function hiddenStrips(body, { side, kind, x, y, z, tilt, turn = 0 }, [width, tall] = PLATE_SIZES[kind]) {
+  const out = SIDES[side], [s, c] = [Math.sin(radians(tilt)), Math.cos(radians(tilt))];
+  const rows = Math.ceil(tall / STRIP_STEP - 1e-9) + 1;
+  const middle = y + IN_FRONT * s, left = x - width / 2, lower = middle - tall / 2 * c;
+  const [stepX, stepY] = [width / (STRIP_COLUMNS - 1), tall * c / (rows - 1)];
+  const hidden = new Uint8Array(rows * STRIP_COLUMNS);
+  const seen = turn ? turned(body, x, z, turn, out) : body;
+  // Triangle by triangle: point by point would take far too long with so many points.
+  for (const t of near(seen, left, left + width, lower, lower + tall * c)) {
+    const [xs, ys] = [[t.ax, t.ax + t.bx, t.ax + t.cx], [t.ay, t.ay + t.by, t.ay + t.cy]];
+    const first = (values, from, step) => Math.max(0, Math.floor((Math.min(...values) - from) / step));
+    const last = (values, from, step, count) => Math.min(count - 1, Math.ceil((Math.max(...values) - from) / step));
+    for (let row = first(ys, lower, stepY); row <= last(ys, lower, stepY, rows); row++) {
+      const py = lower + row * stepY, plate = out * z + IN_FRONT * c - (py - middle) * s / c;
+      for (let column = first(xs, left, stepX); column <= last(xs, left, stepX, STRIP_COLUMNS); column++) {
+        const depth = surface([t], left + column * stepX, py, out);
+        if (depth !== null && depth > plate + 1e-9) hidden[row * STRIP_COLUMNS + column] = 1;
+      }
+    }
+  }
+  const strips = { top: 0, bottom: 0 };
+  for (let row = 0; row < rows; row++) {
+    const share = hidden.subarray(row * STRIP_COLUMNS, (row + 1) * STRIP_COLUMNS).reduce((sum, one) => sum + one, 0) / STRIP_COLUMNS;
+    if (share <= STRIP_SHARE) continue;
+    const fromBottom = row / (rows - 1) * tall * 1000, fromTop = tall * 1000 - fromBottom;
+    // At least one step: a row at the very edge is hidden as well.
+    if (fromTop < fromBottom) strips.top = Math.max(strips.top, fromTop, STRIP_STEP * 1000);
+    else strips.bottom = Math.max(strips.bottom, fromBottom, STRIP_STEP * 1000);
+  }
+  return strips;
 }

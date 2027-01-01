@@ -31,7 +31,9 @@ namespace RealisticLicencePlates.Core.Tests
                 foreach (var seed in AllSeeds)
                 {
                     var number = maker.Make(seed, "Car01", kind);
-                    Assert.Equal(number.Whole, number.Row1 + " " + number.Row2);
+                    // A number without a gap stands in the first row as a whole.
+                    Assert.Equal(number.Whole, number.Row2 == "" ? number.Row1 : number.Row1 + " " + number.Row2);
+                    Assert.Equal(number.Whole.Contains(' '), number.Row2 != "");
                     Assert.InRange(number.Whole.Count(c => c != ' '), 3, 8);
                     Assert.DoesNotContain(forbidden, f => f.IsMatch(number.Whole));
                 }

@@ -49,7 +49,7 @@ Checked before the research and again after the design.
 - **Generators**: `plate-templates/US-standard/` draws all states from one table of colours, texts and outlines; the first release fills in California only. `fonts/american-licence-plate-font/` makes the font.
 - **Numbers**: patterns without code lists. Fixed letters and sets of letters are parts of the pattern, which format 1 knows already.
 - **New York** is drawn without waterfall, mountains, skyline and lighthouse. The specification allowed to hint at them; the finding on rights speaks against it.
-- **Margin**: lettering and drawings of car plates stay 17 mm from the upper and 14 mm from the lower edge, because the body of some vehicles hides that much ([R3](research.md)). The generator refuses a drawing that does not.
+- **Margin**: lettering and drawings of car plates stay 17 mm from the upper and 15 mm from the lower edge, because the body of some vehicles hides that much ([R3](research.md)). The generator refuses a drawing that does not.
 - **Size check**: `checkPlace` of the editor takes the size of the plate as an optional value; without it everything stays as today. Its 9 rows are too coarse for the margin, so a new function measures the hidden strip at the upper and lower edge closely. A new command reads the sizes from a country's folder, goes through all places and lists those with a problem. It can be used for any country. Lights are not in the models' data; they are looked for on pictures of all vehicles.
 - **Pictures on vehicles**: the preview command has fixed sample numbers of Polish form. It gets real numbers of the country, so that squeezed characters would show.
 
@@ -98,17 +98,17 @@ No `contracts/`: the country format and the numbering do not change.
 | 7 | California opened and changed in the editor to an own state | tests, **in the browser** |
 | 8 | Documents, one round in the game, release | **in the game, maintainer** |
 
-Work on the files starts after version 1.0.1 is committed, so that both do not mix. A round in the game can be shared with other changes. The second release needs no change of the first one.
+Work on the files starts after version 1.0.1 is committed, so that both do not mix. The round in the game of the first release also covers the open points of 1.0.1 (decided on 2027-01-01); the game is started once for both. The second release needs no change of the first one.
 
 ## Decision on the Places
 
 The trial found **65 places on 60 vehicles**, of 609 places, where the body comes out through the American plate and hides a strip of it. 19 of the vehicles belong to the game ([R3](research.md)). The specification says that places change only after separate approval.
 
-At most 17 mm at the upper and 14 mm at the lower edge are hidden, never a character of the number.
+At most 17 mm at the upper and 15 mm at the lower edge are hidden, never a character of the number.
 
 | Option | Effect |
 |---|---|
-| **A. Move nothing, keep a margin in the drawing** (chosen on 2027-01-01) | Lettering and drawings stay 17 mm from the upper and 14 mm from the lower edge, so only blank border is hidden. Nothing changes for the other countries |
+| **A. Move nothing, keep a margin in the drawing** (chosen on 2027-01-01) | Lettering and drawings stay 17 mm from the upper and 15 mm from the lower edge, so only blank border is hidden. Nothing changes for the other countries |
 | B. Move 41 places outwards by 1 to 10 mm | the whole American plate shows there; the plates of all countries lie a little further from the body |
 | C. Move 49 places up or down by 1 to 12 mm | also moves the long plates of all countries; in 24 places more of the model's own plate would show. Proposed at first, withdrawn after the pictures |
 

@@ -46,6 +46,7 @@ namespace RealisticLicencePlates.Core.Tests
         [InlineData("countries/UA")]
         [InlineData("countries/CHIRP")]
         [InlineData("countries/CHIRP_BAND")]
+        [InlineData("countries/US_CA")]
         [InlineData("tests/countries/TEST")]
         public void Accepts_the_countries(string folder) => Assert.Empty(Mistakes(File.ReadAllText(RepositoryFiles.Path(folder, "country.json"))));
 

@@ -73,7 +73,14 @@ The flat pictures made for the specification did not show this. The check knows 
 
 **What is hidden** (measured on pictures with depth, 2027-01-01): at most **17 mm at the upper edge and 14 mm at the lower one**, in all 65 places. In 43 of them it is 10 mm or less. The characters of the number begin 47 mm below the upper edge and are never touched. Measured only in the 65 places that `checkPlace` reported: it looks at 9 rows about 18 mm apart and leaves out the outer 5 mm, so a narrow strip elsewhere could be missed. The command of the project measures the strip closely in all places and confirms or corrects the margin.
 
-**Decision** (2027-01-01): no place is moved. The American plates keep their lettering and drawings at least 17 mm from the upper and 14 mm from the lower edge. Then only blank border is hidden, on every vehicle. The check becomes a command of the project (FR-017), so that new vehicles are covered too.
+**Measured closely** with the command of the project (2027-01-01): 617 places on 339 vehicles, rows 1 mm apart.
+
+- All 65 places of the trial are confirmed. In 84 more the body hides a strip that the trial could not see or that was there with the usual plate; nearly all are narrow.
+- At the lower edge 15 mm instead of 14 (`NA_Ambulance01`, front). The margin is corrected to 15 mm.
+- One place goes beyond the margin: `Ferrari LaFerrari` (157188), rear, 26 mm at the upper edge in the middle of the plate. The trial left it out because the body hides 7 mm of the usual plate there too.
+- Not measured: 71 props without a vehicle of their own in the mods; they use the places of their vehicles.
+
+**Decision** (2027-01-01): no place is moved. The American plates keep their lettering and drawings at least 17 mm from the upper and 15 mm from the lower edge. Then only blank border is hidden, on every vehicle but the one named above. The check becomes a command of the project (FR-017), so that new vehicles are covered too.
 
 **Ways of moving the plates that were tried**:
 

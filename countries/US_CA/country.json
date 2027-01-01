@@ -1,0 +1,79 @@
+{
+  "$schema": "../country-format-v1.schema.json",
+  "formatVersion": 1,
+  "code": "US_CA",
+  "name": {
+    "en": "USA – California",
+    "de": "USA – Kalifornien",
+    "pl": "USA – Kalifornia"
+  },
+  "fonts": {
+    "plate": {
+      "file": "fonts/AmericanLicencePlate.ttf",
+      "capitalToJ": 1.0
+    }
+  },
+  "designs": {
+    "car": {
+      "width": 305,
+      "height": 152,
+      "background": "images/UsCaCar.png",
+      "mask": "images/UsCaCar_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "plate",
+          "left": 30,
+          "right": 275,
+          "middle": 80,
+          "capitalHeight": 65,
+          "colour": "#1C2A68"
+        }
+      ]
+    },
+    "motorcycle": {
+      "width": 178,
+      "height": 102,
+      "background": "images/UsCaMotorcycle.png",
+      "mask": "images/UsCaMotorcycle_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "plate",
+          "left": 5,
+          "right": 173,
+          "middle": 60,
+          "capitalHeight": 44,
+          "colour": "#1C2A68"
+        }
+      ]
+    }
+  },
+  "slots": {
+    "Front": "car",
+    "Rear": "car",
+    "NarrowFront": "car",
+    "NarrowRear": "car",
+    "Motorcycle": "motorcycle"
+  },
+  "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+  "forbidden": [
+    "(ARS|ASS|BNP|BUM|CNT|COK|CUM|DAM|DIE|FAG|FCK|FUC|FUK|GOD|GUN|JEW|KKK|NAZ|NGR|PAK|POO|RAP|RSE|SEX|SHT|SLT|SOD|TTY|TWT|WNK|WOG)",
+    "(^|[^A-Z])SS([^A-Z]|$)"
+  ],
+  "numbers": {
+    "standard": [
+      { "weight": 70, "parts": [{"from": 6, "to": 9}, {"letters": 1}, {"letters": 1, "set": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}, {"letters": 1}, {"digits": 3}] },
+      { "weight": 20, "parts": [{"from": 4, "to": 5}, {"letters": 1}, {"letters": 1, "set": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}, {"letters": 1}, {"digits": 3}] },
+      { "weight": 10, "parts": [{"digits": 3, "allowZero": true}, {"letters": 1, "set": "ABC"}, {"letters": 1, "set": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}, {"letters": 1}, {"text": "1"}] }
+    ],
+    "narrow": [
+      { "weight": 70, "parts": [{"from": 6, "to": 9}, {"letters": 1}, {"letters": 1, "set": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}, {"letters": 1}, {"digits": 3}] },
+      { "weight": 20, "parts": [{"from": 4, "to": 5}, {"letters": 1}, {"letters": 1, "set": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}, {"letters": 1}, {"digits": 3}] },
+      { "weight": 10, "parts": [{"digits": 3, "allowZero": true}, {"letters": 1, "set": "ABC"}, {"letters": 1, "set": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}, {"letters": 1}, {"text": "1"}] }
+    ],
+    "motorcycle": [
+      { "weight": 1, "parts": [{"from": 11, "to": 27}, {"letters": 1}, {"digits": 4}] }
+    ]
+  }
+}

@@ -22,8 +22,8 @@ The other part of the editor, "Vehicles", places plates on vehicles: see [its gu
        %USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\ModsData\RealisticLicencePlates\countries
 
 2. Make a folder there, named like the code of your country, e.g. `DEMO`: 2 to 10 characters of `A-Z`, `0-9` and `_`.
-   The codes of the countries in the mod (`PL`, `DE`, `GB`, `UA`, `CHIRP`, `CHIRP_BAND`) are taken.
-3. Put `country.json`, the background pictures and a font into it. The quickest way is to copy a country of the mod and change it.
+   The codes of the countries in the mod (`PL`, `DE`, `GB`, `UA`, `CHIRP`, `CHIRP_BAND`, `US_CA`) are taken.
+3. Put `country.json`, the background pictures and a font into it. The quickest way is to copy a country of the mod and change it. For another state of the USA copy `US_CA`.
 4. Press "Reload country files" in the options of the mod, or start the game again, and choose the country there.
 
 If the country is not in the list, the options name its folder and `Logs/RealisticLicencePlates.log` gives the file and the reason.
@@ -96,6 +96,14 @@ All sizes are in millimetres.
 | `Motorcycle` | rear of motorcycles | 190 x 150 | `motorcycle` |
 
 These are the sizes the positions on the vehicles are made for. A larger plate is not refused, but it may stick out or go into the body.
+
+Plates of the USA are 305 x 152 mm, those of motorcycles 178 x 102 mm (`US_CA`). On cars that is 38 mm higher than the largest plate above:
+
+- The body of some vehicles hides a strip of such a plate, up to 17 mm at the upper and 15 mm at the lower edge. Keep this margin free of lettering and drawings. Only on one vehicle (Ferrari LaFerrari, 157188) more is hidden at the rear.
+- They are shorter than European plates. Many models have a long plate of their own, and it stays visible at both sides.
+
+With the source code, the [size check](development-guide.md#vehicles-and-lists) shows what is hidden on which vehicle.
+
 Front and rear may have different designs. A place that is missing in `slots` gets no plate.
 
 ## Pictures

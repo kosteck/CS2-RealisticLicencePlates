@@ -13,7 +13,7 @@ namespace RealisticLicencePlates.Core.Tests
         {
             var results = CountryReader.ReadAll(new[] { RepositoryFiles.Path("countries"), RepositoryFiles.Path("tests", "countries") });
             Assert.All(results, r => Assert.True(r.IsUsable, string.Join("; ", r.Errors)));
-            Assert.Equal(new[] { "CHIRP", "CHIRP_BAND", "DE", "GB", "PL", "UA", "TEST" }, results.Select(r => r.Country.Code));
+            Assert.Equal(new[] { "CHIRP", "CHIRP_BAND", "DE", "GB", "PL", "UA", "US_CA", "TEST" }, results.Select(r => r.Country.Code));
             Assert.NotNull(results.SingleOrDefault(r => r.Country.Code == File.ReadAllText(RepositoryFiles.Path("countries", "default-country.txt")).Trim()));
             var poland = results.Single(r => r.Country.Code == "PL").Country;
             Assert.Equal("Polska", poland.Name.For("pl-PL"));

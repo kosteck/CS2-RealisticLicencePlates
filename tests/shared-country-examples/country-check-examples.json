@@ -7,6 +7,7 @@
     {"name": "unchanged UA", "contract": 0, "start": "countries/UA", "changes": [], "expected": {"usable": true, "files": []}},
     {"name": "unchanged CHIRP", "contract": 0, "start": "countries/CHIRP", "changes": [], "expected": {"usable": true, "files": []}},
     {"name": "unchanged CHIRP_BAND", "contract": 0, "start": "countries/CHIRP_BAND", "changes": [], "expected": {"usable": true, "files": []}},
+    {"name": "unchanged US_CA", "contract": 0, "start": "countries/US_CA", "changes": [], "expected": {"usable": true, "files": []}},
     {"name": "unchanged TEST", "contract": 0, "start": "tests/countries/TEST", "changes": [], "expected": {"usable": true, "files": []}},
     {"name": "no description", "contract": 1, "start": "countries/PL", "changes": [{"delete": "country.json"}], "expected": {"usable": false, "files": ["country.json"], "mentions": "missing"}},
     {"name": "no valid JSON", "contract": 1, "start": "countries/PL", "changes": [{"write": "country.json", "text": "{ \"code\": "}], "expected": {"usable": false, "files": ["country.json"]}},

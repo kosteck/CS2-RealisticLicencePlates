@@ -10,8 +10,9 @@
 Gives vehicles realistic licence plates, front and rear.
 
 - **Every vehicle has its own number**, made by the rules of the chosen country. It stays the same after saving and loading.
-- **Countries:** Poland, Germany, the United Kingdom, Ukraine and the fictional Chirperland (two designs).
-- **Options:** choose the country and the home region that most vehicles come from. Both take effect in the running city.
+- **Countries:** Poland, Germany, the United Kingdom, Ukraine, California (USA) and the fictional Chirperland (two designs).
+- **American size:** the plates of California are 305 x 152 mm. Models with a long plate of their own, mostly European ones, still show it at both sides.
+- **Options:** choose the country and, where there is one, the home region that most vehicles come from. Both take effect in the running city.
 - **Vehicles:** about 390, each version counted: 61 of the game and the rest from 152 mods. Cars, vans, services, buses, trucks, trailers and two-wheelers. The props that Find It makes of them have plates too.
 - **More vehicles:** place the plates yourself, on a page that shows the vehicle in 3D, or with a small text file. No programming needed.
 - **Your own country:** make it on the same page, or by hand as a folder with a description, pictures and a font. No programming needed.
@@ -51,10 +52,15 @@ Bug reports, vehicles and countries are welcome there.
 	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/07-cs2-rlp-country-editor.jpg" />
 	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/08-cs2-rlp-fictional-plates-two-designs.jpg" />
 	<Tag Value="Code Mod" />
-	<ModVersion Value="1.0.0" />
+	<ModVersion Value="1.0.1" />
 	<!-- Tested only on 1.7.0f1. -->
 	<GameVersion Value="1.7.*" />
-	<ChangeLog Value="First public version: licence plates of Poland, Germany, the United Kingdom, Ukraine and the fictional Chirperland, with a page for placing plates on more vehicles and for making your own country." />
+	<!-- As text, not as Value: a line break in an attribute becomes a space, and a list would end up in one line. -->
+	<ChangeLog>
+- New: licence plates of California (USA), in American size
+- Fixed: one faulty image, font or vehicle no longer makes all plates disappear; the options show a note instead
+- Corrected: plate position on the Family SUV
+	</ChangeLog>
 	<Dependency Id="92908" />
 	<ExternalLink Type="github" Url="https://github.com/kosteck/CS2-RealisticLicencePlates" />
 	<ExternalLink Type="discord" Url="https://discord.com/channels/1024242828114673724/1588649866266157127" />
