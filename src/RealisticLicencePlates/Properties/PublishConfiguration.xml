@@ -16,11 +16,15 @@ Gives vehicles realistic licence plates, front and rear.
 - **More vehicles:** place the plates yourself, on a page that shows the vehicle in 3D, or with a small text file. No programming needed.
 - **Your own country:** make it on the same page, or by hand as a folder with a description, pictures and a font. No programming needed.
 - **The page comes with the mod:** press "Open the editor for vehicles and countries" in the options. It opens in your browser and sends nothing anywhere.
-- **Reloading:** changes to both show up in the running city.
+- **Reloading:** changes to both show up in the running city. After a change to vehicles this can take a minute or more, and the texts and pictures of other mods may disappear for that time.
 
-## Needs
+## Requirements
 
-Write Everywhere draws the plates. There is nothing to import into a city. Turn off other mods that put plates on the same vehicles, or they show two.
+[Write Everywhere](https://mods.paradoxplaza.com/mods/92908/Windows) draws the plates. There is nothing to import into a city. **Turn off** other mods that put plates on the same vehicles, such as [Road vehicle plate positions](https://mods.paradoxplaza.com/mods/95683/Windows) (WE Module, 95683), or they will both show their own plates at the same time.
+
+## Known problems
+
+The game can freeze for good, without a message, when very many things with texts, pictures or plates drawn by Write Everywhere are in view at once. The cause is in Write Everywhere (seen with version 2.2.1227.0), and a [correction has been proposed](https://github.com/klyte45/CS2-WriteEverywhere/pull/5) to its author. This mod gives plates to most vehicles, so it can make the freeze more likely. Until the correction is out, save often and avoid wide views of very heavy traffic.
 
 ## Before you remove this mod
 

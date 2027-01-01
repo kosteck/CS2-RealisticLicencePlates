@@ -6,14 +6,14 @@ A mod for Cities: Skylines II that gives vehicles realistic licence plates.
 - Every vehicle has its own number, made by the rules of the chosen country. It stays the same after saving and loading, and nothing is stored in the city.
 - Countries: Poland, Germany, the United Kingdom, Ukraine and the fictional Chirperland (two designs). See the [list of countries](docs/supported-countries.md).
 - In the options you choose the country and the home region that most vehicles come from. Both take effect in the running city.
-- You can add more vehicles and your own country without programming, in the **RLP Editor** (Realistic Licence Plates Editor). Changes can be reloaded in the running city.
+- You can add more vehicles and your own country without programming, in the **RLP Editor** (Realistic Licence Plates Editor). Changes can be reloaded in the running city; after a change to vehicles this can take a minute or more.
 
 Published on Paradox Mods: [Realistic Licence Plates (WE Module)](https://mods.paradoxplaza.com/mods/175678/Windows).
 
-## Needs
+## Requirements
 
 - [Write Everywhere](https://mods.paradoxplaza.com/mods/92908/Windows), which draws the plates. There is nothing to import into a city.
-- No other mod that puts plates on the same vehicles, or they show two.
+- No other mod that puts plates on the same vehicles, such as ["Road vehicle plate positions \[WE Module\]"](https://mods.paradoxplaza.com/mods/95683/Windows), or they will both show their own plates at the same time.
 
 ## RLP Editor
 
@@ -23,6 +23,10 @@ A tool that comes with the mod. Press "Open the editor for vehicles and countrie
 - **Countries**: make the plates and numbers of a country, with a live preview ([guide](docs/country-format-guide.md))
 
 Both can also be done by hand in a text editor; the guides explain how.
+
+## Known problems
+
+The game can freeze for good, without a message, when very many things with texts, pictures or plates drawn by Write Everywhere are in view at once. The cause is in Write Everywhere (seen with version 2.2.1227.0), and a [correction has been proposed](https://github.com/klyte45/CS2-WriteEverywhere/pull/5) to its author. This mod gives plates to most vehicles, so it can make the freeze more likely. Until the correction is out, save often and avoid wide views of very heavy traffic.
 
 ## Before you remove this mod
 

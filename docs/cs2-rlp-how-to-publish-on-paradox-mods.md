@@ -37,6 +37,7 @@ Both replace the description on Paradox Mods with the one in the file. The page 
 
 ## Good to know
 
+- "Only texts and pictures" also sends `ModVersion` and `ChangeLog` (read in `ModPublisher.dll`, 2027-01-01). Raise them only when the new version itself goes out.
 - The package leaves out the `.pdb` files and the Burst libraries: the code uses no Burst, and they hold paths of the computer that built them.
 - Publishing stops with an error if `IncludeTestCountries` or `DeployToGame` is set.
 - The publisher knows an optional element `<AiTag Value="..." />` (disclosure of the use of AI). The valid values are only known to the server; it lists them if a value is unknown (read from its texts, not tried).
