@@ -14,21 +14,20 @@ namespace RealisticLicencePlates
         private static readonly Dictionary<string, string[]> s_images = new Dictionary<string, string[]>();
 
         /// <summary>Once per start of the game.</summary>
-        public static void Register(WriteEverywhereMembers members, string layoutFolder, string imageFolder, IEnumerable<Country> countries)
+        public static void RegisterLayouts(WriteEverywhereMembers members, string layoutFolder)
         {
-            var mod = typeof(Mod).Assembly;
-            if (members.RegisterImageAtlas != null) UpdateImages(members, imageFolder, countries);
-
-            if (members.RegisterCustomTemplates == null) return;
-            if ((bool)members.RegisterCustomTemplates.Invoke(null, new object[] { mod, layoutFolder })) Mod.Log.Info($"Layouts handed to Write Everywhere from {layoutFolder}");
-            else Mod.Log.Error($"Write Everywhere did not take the layouts from {layoutFolder}");
+            if (members.RegisterCustomTemplates == null) throw new InvalidOperationException("This version of Write Everywhere takes no layouts from other mods");
+            if (!(bool)members.RegisterCustomTemplates.Invoke(null, new object[] { typeof(Mod).Assembly, layoutFolder }))
+                throw new InvalidOperationException($"Write Everywhere did not take the layouts from {layoutFolder}");
+            Mod.Log.Info($"Layouts handed to Write Everywhere from {layoutFolder}");
         }
 
         /// <summary>Gives WE the images that are new or changed and takes away those of countries that are gone.</summary>
         public static void UpdateImages(WriteEverywhereMembers members, string imageFolder, IEnumerable<Country> countries)
         {
+            if (members.RegisterImageAtlas == null) throw new InvalidOperationException("This version of Write Everywhere takes no images from other mods");
             var mod = typeof(Mod).Assembly;
-            var images = GeneratedImageFolder.Write(imageFolder, countries);
+            var images = GeneratedImageFolder.Write(imageFolder, countries, warning => Mod.Log.Warn(warning));
             foreach (var code in s_images.Keys.Where(c => !images.TryGetValue(c, out var now) || !now.SequenceEqual(s_images[c])).ToArray())
             {
                 members.DeleteImageAtlas(mod, WriteEverywhereNames.Atlas(code));

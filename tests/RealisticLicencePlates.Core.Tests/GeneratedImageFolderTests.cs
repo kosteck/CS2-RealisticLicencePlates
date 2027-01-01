@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using RealisticLicencePlates.Core.Countries;
@@ -18,9 +19,11 @@ namespace RealisticLicencePlates.Core.Tests
             Directory.Delete(m_folder, true);
         }
 
+        private readonly List<string> m_warnings = new List<string>();
+
         private Country Read() => CountryReader.Read(m_copy.Folder).Country;
 
-        private string[] Write() => GeneratedImageFolder.Write(m_folder, new[] { Read() })["GB"];
+        private string[] Write() => GeneratedImageFolder.Write(m_folder, new[] { Read() }, m_warnings.Add)["GB"];
 
         private string Mask => m_copy.File_("images/GbFrontWhite_MaskMap.png");
 
@@ -79,8 +82,41 @@ namespace RealisticLicencePlates.Core.Tests
             ChangeLastByte(Background);
             Write();
             Assert.Single(Directory.GetDirectories(m_folder));
-            GeneratedImageFolder.Write(m_folder, new Country[0]);
+            GeneratedImageFolder.Write(m_folder, new Country[0], m_warnings.Add);
             Assert.Empty(Directory.GetDirectories(m_folder));
+            Assert.Empty(m_warnings);
+        }
+
+        /// <summary>A virus scanner, for example, may hold a file while the game starts.</summary>
+        [Fact]
+        public void A_copy_held_by_another_program_does_not_matter()
+        {
+            var before = Write();
+            using (new FileStream(before[0], FileMode.Open, FileAccess.Read, FileShare.None)) Assert.Equal(before, Write());
+            Assert.Empty(m_warnings);
+        }
+
+        [Fact]
+        public void A_copy_broken_off_half_way_is_made_again()
+        {
+            var copy = Write().Single(b => Path.GetFileName(b) == Path.GetFileName(Background));
+            File.WriteAllBytes(copy, new byte[10]);
+            Write();
+            Assert.Equal(File.ReadAllBytes(Background), File.ReadAllBytes(copy));
+        }
+
+        [Fact]
+        public void An_old_folder_that_cannot_be_deleted_gives_a_warning_and_goes_the_next_time()
+        {
+            var old = Write();
+            ChangeLastByte(Background);
+            string[] now;
+            using (new FileStream(old[0], FileMode.Open, FileAccess.Read, FileShare.None)) now = Write();
+            Assert.Contains(Path.GetDirectoryName(Path.GetDirectoryName(old[0])), Assert.Single(m_warnings));
+            Assert.All(now, b => Assert.True(File.Exists(b)));
+            Write();
+            Assert.Single(Directory.GetDirectories(m_folder));
+            Assert.Single(m_warnings);
         }
     }
 }

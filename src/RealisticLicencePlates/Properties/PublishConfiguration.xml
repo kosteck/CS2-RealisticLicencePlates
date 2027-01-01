@@ -20,7 +20,8 @@ Gives vehicles realistic licence plates, front and rear.
 
 ## Requirements
 
-[Write Everywhere](https://mods.paradoxplaza.com/mods/92908/Windows) draws the plates. There is nothing to import into a city. **Turn off** other mods that put plates on the same vehicles, such as [Road vehicle plate positions](https://mods.paradoxplaza.com/mods/95683/Windows) (WE Module, 95683), or they will both show their own plates at the same time.
+- [Write Everywhere](https://mods.paradoxplaza.com/mods/92908/Windows) draws the plates. There is nothing to import into a city.
+- **Turn off** other mods that put plates on the same vehicles, such as [Road vehicle plate positions](https://mods.paradoxplaza.com/mods/95683/Windows) (WE Module, 95683), or they will both show their own plates at the same time.
 
 ## Known problems
 

@@ -11,7 +11,7 @@
     <Configurations>Debug;Release</Configurations>
     <PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
   </PropertyGroup>
   <PropertyGroup Condition="'$(CompileCheckOnly)' == 'true'">
     <OutputPath>..\..\artifacts\compile-check\</OutputPath>
@@ -34,6 +34,7 @@
     <Content Include="..\..\tests\countries\TEST\**\*" LinkBase="countries\TEST" CopyToOutputDirectory="PreserveNewest"
              Condition="'$(IncludeTestCountries)' == 'true'" />
     <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\SOURCES.md" Link="SOURCES.md" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\vehicle-plate-positions\vehicle-plate-positions.json" Link="vehicle-plate-positions.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\vehicle-plate-positions\vehicle-positions-format-v1.schema.json" Link="vehicle-positions-format-v1.schema.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

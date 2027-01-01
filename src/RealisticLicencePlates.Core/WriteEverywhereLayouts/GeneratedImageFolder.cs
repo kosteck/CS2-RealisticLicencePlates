@@ -15,8 +15,9 @@ namespace RealisticLicencePlates.Core.WriteEverywhereLayouts
     /// </summary>
     public static class GeneratedImageFolder
     {
+        /// <param name="warn">Told about old folders that could not be deleted. They do no harm and are tried again the next time.</param>
         /// <returns>For each country code the full paths of the copied backgrounds. The paths change if and only if the images do.</returns>
-        public static Dictionary<string, string[]> Write(string folder, IEnumerable<Country> countries)
+        public static Dictionary<string, string[]> Write(string folder, IEnumerable<Country> countries, Action<string> warn)
         {
             var backgrounds = new Dictionary<string, string[]>();
             var needed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -30,14 +31,29 @@ namespace RealisticLicencePlates.Core.WriteEverywhereLayouts
                 foreach (var file in files)
                 {
                     var copy = Path.Combine(target, file.Key);
+                    // The folder is named after the content, so only a copy broken off half way can differ. Not opened, as another program may hold it.
+                    var there = new FileInfo(copy);
+                    if (there.Exists && there.Length == file.Value.Length) continue;
                     Directory.CreateDirectory(Path.GetDirectoryName(copy));
                     File.WriteAllBytes(copy, file.Value);
                 }
                 backgrounds.Add(country.Code, names.Select(n => Path.GetFullPath(Path.Combine(target, n))).ToArray());
             }
             if (Directory.Exists(folder))
-                foreach (var old in Directory.GetDirectories(folder).Where(d => !needed.Contains(Path.GetFileName(d)))) Directory.Delete(old, true);
+                foreach (var old in Directory.GetDirectories(folder).Where(d => !needed.Contains(Path.GetFileName(d)))) Delete(old, warn);
             return backgrounds;
+        }
+
+        private static void Delete(string folder, Action<string> warn)
+        {
+            try
+            {
+                Directory.Delete(folder, true);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                warn($"The old images in {folder} could not be deleted: {e.Message}");
+            }
         }
 
         /// <summary>The background and the files WE finds by itself beside it, such as the mask map.</summary>

@@ -20,7 +20,7 @@ namespace RealisticLicencePlates
         private const int MaxTries = 600;   // frames; WE may still be reading the templates
 
         private static WriteEverywhereMembers s_members;
-        private static Dictionary<string, byte[]> s_fonts;
+        private static Dictionary<string, byte[]> s_fonts = new Dictionary<string, byte[]>();   // stays empty if they cannot be read
 
         private readonly List<string> m_open = new List<string>();
         private int m_tries;
@@ -69,9 +69,10 @@ namespace RealisticLicencePlates
             base.OnGameLoadingComplete(purpose, mode);
             Enabled = false;
             if (mode != GameMode.Game) return;
+            if (Mod.HasConnectionFailed) Mod.Log.Error("The connection to Write Everywhere failed when the game started, so plates may be missing or incomplete. The reason is further up in this log");
             if (s_members == null)
             {
-                Mod.Log.Error("Write Everywhere is not there, so there are no plates. Add it to the playset (Paradox Mods 92908)");
+                if (!Mod.HasConnectionFailed) Mod.Log.Error("Write Everywhere is not there, so there are no plates. Add it to the playset (Paradox Mods 92908)");
                 return;
             }
             if (!s_members.CanSetFonts)
@@ -79,7 +80,7 @@ namespace RealisticLicencePlates
                 Mod.Log.Warn("This version of Write Everywhere lacks what the plate fonts need, so the plates show its default font");
                 return;
             }
-            SetFonts();
+            if (s_fonts.Count > 0) SetFonts();
         }
 
         private void SetFonts()

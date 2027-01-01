@@ -43,6 +43,7 @@ The decisions that explain why the code and the data look as they do. Newer ones
 | WE is called through reflection | Its bridge consists of plain static methods, so no dependency is needed | Harmony | 2026-12-26 |
 | The mod sets the fonts in WE for the player. WE writes a short entry into the save | Otherwise each city needs a step by hand. It is the only trace in a save and does no harm | Import by hand; a patch in WE; characters as pictures (about 8 times as many objects) | 2026-12-26 |
 | The mod waits for WE instead of looking for it once | The game loads local mods first and those of the playset later | - | 2026-12-28 |
+| Images, layouts and fonts are handed to WE one by one; a failure is logged, shown in the options and does not stop the others | A file held by another program at the start took away all plates until a restart | Trying again by itself (the options say to restart, and reloading the country files helps too) | 2027-01-01 |
 | Layouts of vehicles that are not in the game are left out; props made later are added to WE directly | Saves WE a long read after each city load | One automatic reload of all layouts | 2026-12-29 |
 | Reloading country files makes WE read all layouts only if that is needed | In a large playset this takes up to a minute without plates | - | 2026-12-29 |
 

@@ -87,6 +87,15 @@ namespace RealisticLicencePlates
         public LocalizedString FaultyVehicleFilesText() => LocalizedString.Value(
             $"Vehicle files with mistakes: {string.Join(", ", m_mod.FaultyVehicleFiles)}. The faulty entries were left out; the reasons are in the file Logs/RealisticLicencePlates.log.");
 
+        /// <summary>Shown only if WE is there but did not get everything from this mod.</summary>
+        [Exclude]
+        [SettingsUISection(Tab, Group)]
+        [SettingsUIMultilineText]
+        [SettingsUIHideByCondition(typeof(RealisticLicencePlatesSetting), nameof(HasNoConnectionFailure))]
+        public string ConnectionFailure => "";
+
+        public bool HasNoConnectionFailure() => !Mod.HasConnectionFailed;
+
         /// <summary>Shown together with the notes above, which send the player to the log.</summary>
         [Exclude]
         [SettingsUISection(Tab, Group)]
@@ -97,7 +106,7 @@ namespace RealisticLicencePlates
             set => Mod.OpenLogFolder();
         }
 
-        public bool HasNoMistakes() => HasNoFaultyFolder() && HasNoFaultyVehicleFile();
+        public bool HasNoMistakes() => HasNoFaultyFolder() && HasNoFaultyVehicleFile() && HasNoConnectionFailure();
 
         [Exclude]
         [SettingsUISection(Tab, Group)]
@@ -219,6 +228,7 @@ namespace RealisticLicencePlates
                 [GetOptionGroupLocaleID(Group)] = "Plates",
                 [GetOptionLabelLocaleID(nameof(Country))] = "Country",
                 [GetOptionDescLocaleID(nameof(Country))] = "The country whose plates all vehicles carry. Takes effect in the running city.",
+                [GetOptionLabelLocaleID(nameof(ConnectionFailure))] = "The connection to Write Everywhere failed when the game started, so plates may be missing or incomplete. Restart the game. If this note comes back, the reason is in the file Logs/RealisticLicencePlates.log.",
                 [GetOptionLabelLocaleID(nameof(OpenLogFolder))] = "Open the log folder",
                 [GetOptionDescLocaleID(nameof(OpenLogFolder))] = "Opens the folder with RealisticLicencePlates.log.",
                 [GetOptionLabelLocaleID(nameof(OpenEditor))] = "Open the editor for vehicles and countries",
@@ -228,7 +238,7 @@ namespace RealisticLicencePlates
                 [GetOptionLabelLocaleID(nameof(ReloadCountryFiles))] = "Reload country files",
                 [GetOptionDescLocaleID(nameof(ReloadCountryFiles))] = "Reads your folders in ModsData/RealisticLicencePlates/countries again, with images and fonts, and your vehicle files, without a restart. Vehicles get other numbers if codes or patterns changed. If your vehicle files changed too, Write Everywhere reads the texts and pictures of all mods again. This can take a minute or more, and they may disappear for that time.",
                 [GetOptionLabelLocaleID(nameof(LayoutReading))] = "Write Everywhere is reading the layouts of all mods. Plates will appear in a moment.",
-                [GetOptionLabelLocaleID(nameof(SecondPlateMod))] = "The mod K45WE_VehiclePlates is on too, so many vehicles show two plates. Turn one of the two mods off.",
+                [GetOptionLabelLocaleID(nameof(SecondPlateMod))] = $"The mod {Mod.SecondPlateModTitle} is on too, so many vehicles show two plates. Turn one of the two mods off.",
                 [GetOptionDescLocaleID(nameof(HomeRegion))] = "Most vehicles come from here, the others from the whole country. Takes effect in the running city.",
             }));
         }

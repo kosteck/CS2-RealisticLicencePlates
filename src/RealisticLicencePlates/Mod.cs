@@ -25,7 +25,8 @@ namespace RealisticLicencePlates
         private const string PositionsFile = "vehicle-plate-positions.json";
         private const string EditorFile = "cs2-realistic-licence-plates-editor.html";
         private const string VehiclesFolder = "vehicles";
-        private const string SecondPlateMod = "K45WE_VehiclePlates";
+        private const string SecondPlateMod = "K45WE_VehiclePlates";   // name of its program file
+        public const string SecondPlateModTitle = "\"Road vehicle plate positions [WE Module]\" (95683)";   // as players find it on Paradox Mods
         private const string GeneratedLayoutsFolder = "generated-we-layouts";
         private const string GeneratedImagesFolder = "generated-we-images";
         private const int FramesBetweenTries = 30;
@@ -33,6 +34,9 @@ namespace RealisticLicencePlates
         private const int MaxFramesForRenewal = 600;
 
         public static ILog Log { get; private set; }
+
+        /// <summary>WE is there, but did not get everything from this mod. Not the same as WE missing.</summary>
+        public static bool HasConnectionFailed { get; private set; }
 
         private RealisticLicencePlatesSetting m_setting;
         private List<Country> m_countries;
@@ -55,6 +59,7 @@ namespace RealisticLicencePlates
         private Guid m_layoutReadingUpdater;
         private LayoutReadingWatch m_layoutReading;
         private bool m_hasUnreadLayouts;
+        private bool m_areLayoutsRegistered;
         private bool m_isReloadingCountries;
         private Country m_selected;
         private string m_selectedHome;
@@ -83,7 +88,7 @@ namespace RealisticLicencePlates
                 if (m_hasSecondPlateMod || DateTime.UtcNow < m_nextLookForSecondPlateMod) return m_hasSecondPlateMod;
                 m_nextLookForSecondPlateMod = DateTime.UtcNow.AddSeconds(2);
                 m_hasSecondPlateMod = AssetDatabase.global.GetAsset(SearchFilter<ExecutableAsset>.ByCondition(a => a.isLoaded && a.name == SecondPlateMod)) != null;
-                if (m_hasSecondPlateMod) Log.Warn($"{SecondPlateMod} is on: many vehicles show two plates");
+                if (m_hasSecondPlateMod) Log.Warn($"{SecondPlateModTitle} is on: many vehicles show two plates");
                 return m_hasSecondPlateMod;
             }
         }
@@ -96,6 +101,7 @@ namespace RealisticLicencePlates
         public void OnLoad(UpdateSystem updateSystem)
         {
             Log = LogManager.GetLogger(nameof(RealisticLicencePlates)).SetShowsErrorsInUI(false);
+            HasConnectionFailed = false;
             m_countries = new List<Country>();
             m_faultyFolders = new List<string>();
             m_faultyVehicleFiles = new List<string>();
@@ -328,6 +334,7 @@ namespace RealisticLicencePlates
                 WriteEverywhereConnection.UpdateImages(m_members, m_images, m_countries);
                 PlateFontSystem.Reload(m_countries);
                 m_members.ReloadTemplates();
+                HasConnectionFailed = !m_areLayoutsRegistered;   // images and fonts are there now, even if they failed at the start
                 var frames = m_countries.Sum(c => c.Slots.Count) + FramesBetweenTries;   // WE reads one template per frame
                 m_isReloadingCountries = true;
                 var framesForRenewal = MaxFramesForRenewal;
@@ -416,16 +423,34 @@ namespace RealisticLicencePlates
                     return false;
                 }
                 m_members = members;
-                WriteEverywhereConnection.Register(members, m_layouts, m_images, m_countries);
-                m_hasUnreadLayouts = false;   // WE reads them now
-                PlateFontSystem.Prepare(members, m_countries);
+                HandOver("images", () => WriteEverywhereConnection.UpdateImages(members, m_images, m_countries));
+                m_areLayoutsRegistered = HandOver("layouts", () => WriteEverywhereConnection.RegisterLayouts(members, m_layouts));
+                if (m_areLayoutsRegistered) m_hasUnreadLayouts = false;   // WE reads them now
+                HandOver("fonts", () => PlateFontSystem.Prepare(members, m_countries));
                 WatchLayoutReading();
             }
             catch (Exception e)
             {
+                HasConnectionFailed = true;
                 Log.Error(e, "The connection to Write Everywhere failed");
             }
             return true;
+        }
+
+        /// <summary>One by one, so that plates without a background or with another font still show if only these fail.</summary>
+        private static bool HandOver(string what, Action action)
+        {
+            try
+            {
+                action();
+                return true;
+            }
+            catch (Exception e)
+            {
+                HasConnectionFailed = true;
+                Log.Error(e, $"Write Everywhere did not get the {what} of the plates");
+                return false;
+            }
         }
 
         /// <summary>
