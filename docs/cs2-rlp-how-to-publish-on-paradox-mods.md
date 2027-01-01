@@ -7,7 +7,7 @@ One command builds the mod and starts the toolchain's `ModPublisher.exe`. It upl
 ## Before the first publication (done 2026-12-31)
 
 - [x] Removal of the mod tried in the game, as the description promises
-- [x] Screenshots: eight pictures in `docs/cs2-rlp-paradox-mods-screenshots`, in the order of `PublishConfiguration.xml`. At most 10, at most 2 MB each
+- [x] Screenshots: nine pictures in `docs/cs2-rlp-paradox-mods-screenshots`, in the order of `PublishConfiguration.xml`. At most 10, at most 2 MB each
 - [x] Tests of the page and of the mod pass, `git status` is clean
 - [x] Once: `npm --prefix country-and-vehicle-editor-page ci`
 
