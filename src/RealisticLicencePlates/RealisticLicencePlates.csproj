@@ -1,0 +1,88 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    dotnet build                             full build into artifacts/mod/RealisticLicencePlates (runs the game's post processor)
+                                             It also makes the page for vehicles and countries: needs Node.js 24 and its packages (command in docs/development-guide.md)
+    dotnet build -p:CompileCheckOnly=true    compiles only: no post processor, output in artifacts/compile-check
+    -p:IncludeTestCountries=true             adds the test country folder
+    -p:DeployToGame=true                     installs into the game's Mods folder; deletes the folder of the mod there first
+  -->
+  <PropertyGroup>
+    <Configurations>Debug;Release</Configurations>
+    <PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(CompileCheckOnly)' == 'true'">
+    <OutputPath>..\..\artifacts\compile-check\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!-- Imports must be after the PropertyGroup block -->
+  <Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.props" />
+  <Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.targets"
+          Condition="'$(CompileCheckOnly)' != 'true'" />
+
+  <!-- Every build deletes and refills $(LocalModsPath)\RealisticLicencePlates, so it must not be the game's folder by default. -->
+  <PropertyGroup Condition="'$(DeployToGame)' != 'true'">
+    <LocalModsPath>$(MSBuildProjectDirectory)\..\..\artifacts\mod</LocalModsPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\RealisticLicencePlates.Core\**\*.cs" LinkBase="Core" />
+    <Content Include="..\..\countries\**\*" LinkBase="countries" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\tests\countries\TEST\**\*" LinkBase="countries\TEST" CopyToOutputDirectory="PreserveNewest"
+             Condition="'$(IncludeTestCountries)' == 'true'" />
+    <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\vehicle-plate-positions\vehicle-plate-positions.json" Link="vehicle-plate-positions.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\vehicle-plate-positions\vehicle-positions-format-v1.schema.json" Link="vehicle-positions-format-v1.schema.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The page holds the countries and positions of the mod, so it is made anew in every full build. -->
+  <PropertyGroup>
+    <EditorPage>..\..\artifacts\cs2-realistic-licence-plates-editor.html</EditorPage>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(CompileCheckOnly)' != 'true'">
+    <Content Include="$(EditorPage)" Link="cs2-realistic-licence-plates-editor.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="MakeEditorPage" BeforeTargets="BeforeBuild" Condition="'$(CompileCheckOnly)' != 'true'">
+    <Error Condition="!Exists('..\..\country-and-vehicle-editor-page\node_modules')" Text="Run first: npm --prefix country-and-vehicle-editor-page ci" />
+    <Delete Files="$(EditorPage)" />
+    <Exec Command="node country-and-vehicle-editor-page/build-country-and-vehicle-editor-page.mjs" WorkingDirectory="..\.." />
+  </Target>
+
+  <!-- Players do not need these: the code uses no Burst, so its libraries are empty, and they and the .pdb files hold paths of this computer. -->
+  <Target Name="LeaveOutFilesWithLocalPaths" AfterTargets="DeployWIP" Condition="'$(CompileCheckOnly)' != 'true'">
+    <ItemGroup>
+      <FileWithLocalPaths Include="$(DeployDir)\*.pdb;$(DeployDir)\$(TargetName)_*_x86_64.*" />
+    </ItemGroup>
+    <Delete Files="@(FileWithLocalPaths)" />
+  </Target>
+
+  <!-- Published is the fresh build in artifacts/mod. "Update" sends only texts and pictures. -->
+  <Target Name="CheckBeforePublishing" BeforeTargets="BeforeBuild" Condition="'$(ModPublisherCommand)' != ''">
+    <Error Condition="'$(IncludeTestCountries)' == 'true' or '$(DeployToGame)' == 'true'" Text="Publish without IncludeTestCountries and DeployToGame" />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="Game" Private="false" />
+    <Reference Include="Colossal.AssetPipeline" Private="false" />
+    <Reference Include="Colossal.Core" Private="false" />
+    <Reference Include="Colossal.Logging" Private="false" />
+    <Reference Include="Colossal.IO.AssetDatabase" Private="false" />
+    <Reference Include="Colossal.Localization" Private="false" />
+    <Reference Include="Colossal.PSI.Common" Private="false" />
+    <Reference Include="Colossal.UI" Private="false" />
+    <Reference Include="Colossal.UI.Binding" Private="false" />
+    <Reference Include="Newtonsoft.Json" Private="false" />
+    <Reference Include="Unity.Collections" Private="false" />
+    <Reference Include="Unity.Entities" Private="false" />
+    <Reference Include="Unity.InputSystem" Private="false" />
+    <Reference Include="Unity.Mathematics" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" Private="false" />
+    <Reference Update="System" Private="false" />
+    <Reference Update="System.Core" Private="false" />
+    <Reference Update="System.Data" Private="false" />
+  </ItemGroup>
+
+</Project>

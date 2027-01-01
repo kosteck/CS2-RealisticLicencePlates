@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Realistic Licence Plates" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#f0f1ec"/>
+  <rect x="4" y="4" width="120" height="120" rx="20" fill="#16191c"/>
+  <rect x="12" y="12" width="104" height="104" rx="14" fill="#f0f1ec"/>
+  <path d="M26 12H42V116H26A14 14 0 0 1 12 102V26A14 14 0 0 1 26 12Z" fill="#f7c313"/>
+  <path transform="translate(48.5 26) scale(0.76)" d="M8.1 100.0V0.0H38.8Q43.9 0.0 48.6 1.8Q53.4 3.6 57.2 7.0Q61.1 10.4 63.5 14.9Q66.0 19.4 66.6 24.4Q67.2 29.5 66.1 34.5Q65.0 39.4 62.1 43.6Q59.4 47.9 55.2 50.9Q51.1 53.9 46.1 55.2L66.9 100.0H54.5L34.2 56.2H19.4V100.0ZM38.8 45.0Q42.1 45.0 45.2 43.8Q48.2 42.4 50.6 40.0Q53.0 37.6 54.4 34.6Q55.6 31.5 55.6 28.1Q55.6 24.8 54.4 21.6Q53.0 18.6 50.6 16.2Q48.2 13.9 45.2 12.5Q42.1 11.2 38.8 11.2H19.4V45.0Z" fill="#16191c" stroke="#16191c" stroke-width="4"/>
+</svg>

@@ -1,0 +1,35 @@
+name,weight,codes,voivodeship
+Warszawa,30,WA WB WD WE WF WH WI WJ WK WN WT WU WW WX WY,W
+Kraków,10,KR KK,K
+Wrocław,8,DW DX,D
+Łódź,8,EL ED,E
+Poznań,7,PO PY,P
+Gdańsk,6,GD,G
+Szczecin,5,ZS,Z
+Bydgoszcz,4,CB,C
+Lublin,4,LU,L
+Białystok,4,BI,B
+Katowice,4,SK,S
+Gdynia,3,GA,G
+Częstochowa,3,SC,S
+Radom,3,WR,W
+Toruń,3,CT,C
+Rzeszów,3,RZ,R
+Kielce,2,TK,T
+Olsztyn,2,NO,N
+Opole,2,OP,O
+Zielona Góra,2,FZ,F
+Gorzów Wielkopolski,2,FG,F
+Bielsko-Biała,2,SB,S
+Gliwice,2,SG,S
+Sopot,1,GSP,G
+powiat cieszyński,2,SCI,S
+powiat krakowski,3,KRA,K
+powiat nowosądecki,2,KNS,K
+powiat otwocki,1,WOT,W
+powiat piaseczyński,2,WPI,W
+powiat poznański,3,PZ POZ,P
+powiat pruszkowski,2,WPR,W
+powiat tatrzański,1,KTT,K
+powiat wejherowski,2,GWE,G
+powiat wielicki,2,KWI,K

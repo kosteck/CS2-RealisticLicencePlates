@@ -1,0 +1,613 @@
+{
+  "about": "Names and authors on Paradox Mods. Made by tools/cs2-rlp-write-lists-of-supported-vehicles-and-countries.mjs --update-mod-names.",
+  "mods": {
+    "129462": {
+      "name": "Tesla Model S",
+      "author": "Kpym Modding"
+    },
+    "130727": {
+      "name": "DB Bus Set (WE-Asset)",
+      "author": "UnMaestro"
+    },
+    "130739": {
+      "name": "Flixbus(WE-Asset)",
+      "author": "UnMaestro"
+    },
+    "131027": {
+      "name": "DHL Vehicles (WE-Asset)",
+      "author": "Tomixs"
+    },
+    "131896": {
+      "name": "Tesco Truck (WE-Asset)",
+      "author": "Tomixs"
+    },
+    "131944": {
+      "name": "Carrefour Truck (WE-Asset)",
+      "author": "Tomixs"
+    },
+    "132059": {
+      "name": "PKS Bilgoraj Bus(WE-Asset)",
+      "author": "UnMaestro"
+    },
+    "132150": {
+      "name": "Peugeot 2008 II",
+      "author": "Gruny."
+    },
+    "132174": {
+      "name": "LKW Walter Trailer(WE-Asset)",
+      "author": "UnMaestro"
+    },
+    "132861": {
+      "name": "Altas Cumbres Intercity Bus (WE-Asset)",
+      "author": "UnMaestro"
+    },
+    "132949": {
+      "name": "UPS Vehicles (WE-Asset)",
+      "author": "Tomixs"
+    },
+    "132990": {
+      "name": "SPAR Vehicles (WE-Asset)",
+      "author": "Tomixs"
+    },
+    "133118": {
+      "name": "DPD Vehicles (WE-Asset)",
+      "author": "Tomixs"
+    },
+    "133127": {
+      "name": "Belgish De Lijn Bus (WE-Asset)",
+      "author": "UnMaestro"
+    },
+    "133128": {
+      "name": "Czech pid Bus(WE-Asset)",
+      "author": "UnMaestro"
+    },
+    "133295": {
+      "name": "Volkswagen ID.Buzz",
+      "author": "Gruny."
+    },
+    "133417": {
+      "name": "Dutch GVB Set (WE-Asset)",
+      "author": "UnMaestro"
+    },
+    "134159": {
+      "name": "Extended Cargo Transport Pack (ECT)",
+      "author": "UnMaestro"
+    },
+    "134664": {
+      "name": "Hamburg Hochbahn eCitaro Bus 3 Doors",
+      "author": "pandadorable"
+    },
+    "135301": {
+      "name": "Suncrest University Shuttle Bus",
+      "author": "UnMaestro"
+    },
+    "136102": {
+      "name": "Dacia Sandero Stepway",
+      "author": "Gruny."
+    },
+    "136103": {
+      "name": "Dacia Duster III",
+      "author": "Gruny."
+    },
+    "136822": {
+      "name": "Family SUV",
+      "author": "Harry Edders"
+    },
+    "139523": {
+      "name": "Volkswagen Golf 2024",
+      "author": "Gruny."
+    },
+    "139557": {
+      "name": "Generic Mercedes Benz Bus Pack: Citaro",
+      "author": "UnMaestro"
+    },
+    "140798": {
+      "name": "Nürnberg VGN: VAG & ESTW Bus Set",
+      "author": "UnMaestro"
+    },
+    "141136": {
+      "name": "Toyota Land Cruiser LC250 2022",
+      "author": "Davidson741"
+    },
+    "141756": {
+      "name": "Renault 5 E-Tech",
+      "author": "Gruny."
+    },
+    "141779": {
+      "name": "Toyota Aygo 2021",
+      "author": "Davidson741"
+    },
+    "141958": {
+      "name": "Toyota Prius v alpha 2013",
+      "author": "Davidson741"
+    },
+    "142095": {
+      "name": "Toyota RAV4 2019",
+      "author": "Davidson741"
+    },
+    "142537": {
+      "name": "Toyota Hiace GL",
+      "author": "Davidson741"
+    },
+    "143901": {
+      "name": "Belgian STIB/MIVB: Citaro C2 Set",
+      "author": "UnMaestro"
+    },
+    "144501": {
+      "name": "Renault Kangoo - Postal Vans",
+      "author": "Gruny."
+    },
+    "145315": {
+      "name": "'22 Citroen Ami",
+      "author": "RaeyrWittmann"
+    },
+    "145363": {
+      "name": "'20 Ford Escape",
+      "author": "RaeyrWittmann"
+    },
+    "145364": {
+      "name": "'25 Ford Escape",
+      "author": "RaeyrWittmann"
+    },
+    "145437": {
+      "name": "'15 Toyota Camry",
+      "author": "RaeyrWittmann"
+    },
+    "145460": {
+      "name": "'20 Toyota Corolla (EU/AS)",
+      "author": "RaeyrWittmann"
+    },
+    "145461": {
+      "name": "'20 Toyota Corolla (NA/JP)",
+      "author": "RaeyrWittmann"
+    },
+    "145462": {
+      "name": "'19 Ford Fusion",
+      "author": "RaeyrWittmann"
+    },
+    "145570": {
+      "name": "2013 Audi RS7",
+      "author": "Knight3121"
+    },
+    "145936": {
+      "name": "'23 Renault Austral",
+      "author": "RaeyrWittmann"
+    },
+    "146033": {
+      "name": "'22 BMW 4 Series Gran Coupe",
+      "author": "RaeyrWittmann"
+    },
+    "146034": {
+      "name": "'22 Ford Mustang GT",
+      "author": "RaeyrWittmann"
+    },
+    "146229": {
+      "name": "'22 Ford F-450",
+      "author": "RaeyrWittmann"
+    },
+    "146230": {
+      "name": "'23 Ram 3500",
+      "author": "RaeyrWittmann"
+    },
+    "146231": {
+      "name": "'23 Chevrolet Silverado 3500",
+      "author": "RaeyrWittmann"
+    },
+    "146556": {
+      "name": "2015 Škoda Octavia",
+      "author": "Knight3121"
+    },
+    "147059": {
+      "name": "'21 Mercedes-Benz E-Class",
+      "author": "RaeyrWittmann"
+    },
+    "147158": {
+      "name": "Renault Kangoo III",
+      "author": "Gruny."
+    },
+    "147175": {
+      "name": "'08 Honda Accord",
+      "author": "RaeyrWittmann"
+    },
+    "147177": {
+      "name": "'15 Honda Accord",
+      "author": "RaeyrWittmann"
+    },
+    "147181": {
+      "name": "'21 Skoda Octavia SW",
+      "author": "RaeyrWittmann"
+    },
+    "147226": {
+      "name": "2009 Mercedes-Benz Sprinter",
+      "author": "Knight3121"
+    },
+    "147260": {
+      "name": "'08 Opel Astra",
+      "author": "RaeyrWittmann"
+    },
+    "147449": {
+      "name": "'24 Volkswagen Tiguan",
+      "author": "RaeyrWittmann"
+    },
+    "147450": {
+      "name": "'22 BMW 5-Series",
+      "author": "RaeyrWittmann"
+    },
+    "147469": {
+      "name": "MAN Lion's City 12",
+      "author": "ThisIsNotBelize"
+    },
+    "147716": {
+      "name": "Kia Morning(Picanto) 2012",
+      "author": "98kunwoo"
+    },
+    "147767": {
+      "name": "'22 Ford Ranger",
+      "author": "RaeyrWittmann"
+    },
+    "147849": {
+      "name": "'22 Toyota Hilux",
+      "author": "RaeyrWittmann"
+    },
+    "147850": {
+      "name": "'22 Alfa Romeo Tonale",
+      "author": "RaeyrWittmann"
+    },
+    "147851": {
+      "name": "'23 Dodge Hornet",
+      "author": "RaeyrWittmann"
+    },
+    "147937": {
+      "name": "'23 Honda CR-V",
+      "author": "RaeyrWittmann"
+    },
+    "147938": {
+      "name": "'23 Jeep Avenger",
+      "author": "RaeyrWittmann"
+    },
+    "147939": {
+      "name": "'22 Renault Captur | '23 Mitsubishi ASX",
+      "author": "RaeyrWittmann"
+    },
+    "148249": {
+      "name": "'16-'19 Kia Sportage",
+      "author": "RaeyrWittmann"
+    },
+    "148495": {
+      "name": "'18 Chevrolet Suburban",
+      "author": "RaeyrWittmann"
+    },
+    "148540": {
+      "name": "Hamburg Hochbahn eCitaroG3XL Articulated Bus",
+      "author": "pandadorable"
+    },
+    "148541": {
+      "name": "eCitaroG3XL Generic",
+      "author": "pandadorable"
+    },
+    "148576": {
+      "name": "MAN Lion's City 18",
+      "author": "ThisIsNotBelize"
+    },
+    "149338": {
+      "name": "'06 Mitsubishi Montero/Pajero",
+      "author": "RaeyrWittmann"
+    },
+    "149339": {
+      "name": "'24 Rolls-Royce Phantom",
+      "author": "RaeyrWittmann"
+    },
+    "149360": {
+      "name": "MAN Lion's City 12E",
+      "author": "ThisIsNotBelize"
+    },
+    "149509": {
+      "name": "'23 Tesla Model Y",
+      "author": "RaeyrWittmann"
+    },
+    "149870": {
+      "name": "MAN Lion's City 18E",
+      "author": "ThisIsNotBelize"
+    },
+    "150578": {
+      "name": "(BETA) Generic Mercedes Benz Citaro G",
+      "author": "UnMaestro"
+    },
+    "150904": {
+      "name": "MAN Lion's Coach",
+      "author": "ThisIsNotBelize"
+    },
+    "150906": {
+      "name": "MAN Lion's Coach L",
+      "author": "ThisIsNotBelize"
+    },
+    "150908": {
+      "name": "MAN Lion's Coach E",
+      "author": "ThisIsNotBelize"
+    },
+    "151761": {
+      "name": "Dresden DVB: NGT DXDD & eCitaro Set",
+      "author": "UnMaestro"
+    },
+    "151897": {
+      "name": "Mercedes-Benz Sprinter City 75",
+      "author": "ThisIsNotBelize"
+    },
+    "152528": {
+      "name": "Peugeot 5008 - French National Police",
+      "author": "Gruny."
+    },
+    "152945": {
+      "name": "1994 Mercedes-Benz S-Class",
+      "author": "Knight3121"
+    },
+    "153050": {
+      "name": "Peugeot 5008 - French Gendarmerie",
+      "author": "Gruny."
+    },
+    "153511": {
+      "name": "2012 Toyota Land Cruiser",
+      "author": "Knight3121"
+    },
+    "153628": {
+      "name": "School Bus - IC Bus CE Series",
+      "author": "PhenomX8"
+    },
+    "154733": {
+      "name": "Peugeot 5008",
+      "author": "Gruny."
+    },
+    "155744": {
+      "name": "2013 Iveco Stralis Hi-Way",
+      "author": "Knight3121"
+    },
+    "156187": {
+      "name": "2010 Smart ForTwo",
+      "author": "Knight3121"
+    },
+    "157086": {
+      "name": "Lexus LFA",
+      "author": "Letthelordbewithyou"
+    },
+    "157122": {
+      "name": "BMW M2 Competition (F87)",
+      "author": "Letthelordbewithyou"
+    },
+    "157188": {
+      "name": "Ferrari Laferrari",
+      "author": "Letthelordbewithyou"
+    },
+    "157808": {
+      "name": "'98 Mitsubishi Galant",
+      "author": "RaeyrWittmann"
+    },
+    "158146": {
+      "name": "Solaris Urbino 12 III",
+      "author": "Piciak"
+    },
+    "158272": {
+      "name": "'22 Kia Sportage",
+      "author": "RaeyrWittmann"
+    },
+    "158310": {
+      "name": "'22 Mercedes-Benz | Freightliner Sprinter",
+      "author": "RaeyrWittmann"
+    },
+    "158457": {
+      "name": "Generic ADL Bus Pack: Enviro500 MMC",
+      "author": "UnMaestro"
+    },
+    "158562": {
+      "name": "'22 Bentley Continental",
+      "author": "RaeyrWittmann"
+    },
+    "158563": {
+      "name": "'22 Bentley Flying Spur",
+      "author": "RaeyrWittmann"
+    },
+    "158759": {
+      "name": "'95 Volkswagen Golf",
+      "author": "RaeyrWittmann"
+    },
+    "158818": {
+      "name": "'21 Volkswagen Jetta",
+      "author": "RaeyrWittmann"
+    },
+    "159117": {
+      "name": "AMZ/URSUS City Smile CS12LFD",
+      "author": "Piciak"
+    },
+    "159871": {
+      "name": "Cadillac Lyriq V",
+      "author": "Letthelordbewithyou"
+    },
+    "160181": {
+      "name": "'22 Mercedes-Benz GLB",
+      "author": "RaeyrWittmann"
+    },
+    "160182": {
+      "name": "'22 Audi A3",
+      "author": "RaeyrWittmann"
+    },
+    "160184": {
+      "name": "'21 Audi A4",
+      "author": "RaeyrWittmann"
+    },
+    "160185": {
+      "name": "'21 Volkswagen Golf",
+      "author": "RaeyrWittmann"
+    },
+    "160192": {
+      "name": "'22 Volkswagen Taigo",
+      "author": "RaeyrWittmann"
+    },
+    "160193": {
+      "name": "'22 Volkswagen Tiguan",
+      "author": "RaeyrWittmann"
+    },
+    "160319": {
+      "name": "Fiat Topolino",
+      "author": "Letthelordbewithyou"
+    },
+    "160494": {
+      "name": "'22 Volvo V90 Cross Country",
+      "author": "RaeyrWittmann"
+    },
+    "160668": {
+      "name": "'12 Volkswagen Polo",
+      "author": "RaeyrWittmann"
+    },
+    "160669": {
+      "name": "'22 Volkswagen Polo",
+      "author": "RaeyrWittmann"
+    },
+    "160862": {
+      "name": "Audi R8 (4.2 FSI Quattro)",
+      "author": "Letthelordbewithyou"
+    },
+    "161136": {
+      "name": "HYUNDAI SONATA NewRise",
+      "author": "98kunwoo"
+    },
+    "161291": {
+      "name": "'22 Volkswagen Passat (EU)",
+      "author": "RaeyrWittmann"
+    },
+    "161509": {
+      "name": "Bohdan092",
+      "author": "legr4nt"
+    },
+    "161665": {
+      "name": "'22 Volkswagen Transporter",
+      "author": "RaeyrWittmann"
+    },
+    "162997": {
+      "name": "'24 Nissan Altima",
+      "author": "RaeyrWittmann"
+    },
+    "162998": {
+      "name": "'22 BMW X5",
+      "author": "RaeyrWittmann"
+    },
+    "162999": {
+      "name": "'22 Toyota Camry",
+      "author": "RaeyrWittmann"
+    },
+    "163000": {
+      "name": "'24 Cadillac CT6",
+      "author": "RaeyrWittmann"
+    },
+    "163001": {
+      "name": "'23 Mazda CX90",
+      "author": "RaeyrWittmann"
+    },
+    "163002": {
+      "name": "'25 Lexus ES300H",
+      "author": "RaeyrWittmann"
+    },
+    "163003": {
+      "name": "'22 Chevrolet Malibu",
+      "author": "RaeyrWittmann"
+    },
+    "163372": {
+      "name": "'22 Chevrolet Blazer",
+      "author": "RaeyrWittmann"
+    },
+    "163375": {
+      "name": "'22 Buick Envision",
+      "author": "RaeyrWittmann"
+    },
+    "163861": {
+      "name": "'22 Chevrolet Tahoe",
+      "author": "RaeyrWittmann"
+    },
+    "163867": {
+      "name": "'11 - '19 Ford Explorer",
+      "author": "RaeyrWittmann"
+    },
+    "164626": {
+      "name": "'12 Honda Civic",
+      "author": "RaeyrWittmann"
+    },
+    "164629": {
+      "name": "'16-'19 Honda Civic",
+      "author": "RaeyrWittmann"
+    },
+    "164630": {
+      "name": "'22 Honda Civic",
+      "author": "RaeyrWittmann"
+    },
+    "164631": {
+      "name": "'25 Opel Frontera",
+      "author": "RaeyrWittmann"
+    },
+    "165835": {
+      "name": "'22 Opel Astra",
+      "author": "RaeyrWittmann"
+    },
+    "165875": {
+      "name": "Autosan Sancity 12LF",
+      "author": "Piciak"
+    },
+    "167716": {
+      "name": "'24 Opel Corsa",
+      "author": "RaeyrWittmann"
+    },
+    "170943": {
+      "name": "School Bus - Blue Bird Vision 2020",
+      "author": "PhenomX8"
+    },
+    "171266": {
+      "name": "Solaris Urbino 18 III",
+      "author": "Piciak"
+    },
+    "171458": {
+      "name": "2021 Volkswagen Caddy Maxi",
+      "author": "arthaix"
+    },
+    "171752": {
+      "name": "ЛиАЗ-5256 / LiAZ-5256",
+      "author": "PolyakGS"
+    },
+    "172184": {
+      "name": "2021 Audi Q4 e-tron",
+      "author": "arthaix"
+    },
+    "173331": {
+      "name": "Solaris Urbino 24 Electric | 13 Liveries",
+      "author": "JRN737"
+    },
+    "173457": {
+      "name": "Twingo E-Tech",
+      "author": "Gruny."
+    },
+    "173872": {
+      "name": "Hyundai Accent LC (TaGAZ)",
+      "author": "Pavel7356"
+    },
+    "173879": {
+      "name": "Dacia Duster III - French National Police",
+      "author": "Gruny."
+    },
+    "174124": {
+      "name": "Jaecoo J5 (2025)",
+      "author": "Roda Works"
+    },
+    "174289": {
+      "name": "'24 Ram 2500 Power Wagon",
+      "author": "RaeyrWittmann"
+    },
+    "174624": {
+      "name": "HYUNDAI POTER2 TRUCK",
+      "author": "시린시"
+    },
+    "174673": {
+      "name": "Dacia Duster III - French Gendarmerie",
+      "author": "Gruny."
+    },
+    "174904": {
+      "name": "BYD Atto 1 (2026)",
+      "author": "Roda Works"
+    }
+  }
+}

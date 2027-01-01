@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CONTENT_SECURITY_POLICY}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header>
+  <div class="mark">{{MARK}}</div>
+  <div class="name">
+    <h1 data-text="modName"></h1>
+    <p data-text="modOfGame"></p>
+  </div>
+  <nav id="parts" aria-label="">
+    <button type="button" data-part="countries" data-icon="flag" data-text="partCountries"></button>
+    <button type="button" data-part="vehicles" data-icon="car" data-text="partVehicles"></button>
+  </nav>
+  <p data-text="staysHere"></p>
+  <div id="colour-mode" role="group" data-label="colours">
+    <button type="button" data-mode="system" data-icon="system" data-label="coloursSystem" data-tip="coloursSystem"></button>
+    <button type="button" data-mode="light" data-icon="light" data-label="coloursLight" data-tip="coloursLight"></button>
+    <button type="button" data-mode="dark" data-icon="dark" data-label="coloursDark" data-tip="coloursDark"></button>
+  </div>
+</header>
+<div id="part-countries">
+<div class="actions">
+  <label class="choice-of-one"><span data-text="builtIn"></span> <select id="built-in"></select></label>
+  <div class="buttons">
+    <button type="button" id="new-country" data-icon="add" data-tip="newCountry" data-text="newCountry"></button>
+    <button type="button" id="open-folder" data-icon="folder" data-tip="openFolder" data-text="openFolder"></button>
+    <button type="button" id="open-zip" data-icon="archive" data-tip="openZip" data-text="openZip"></button>
+  </div>
+  <input type="file" id="folder-input" webkitdirectory hidden>
+  <input type="file" id="zip-input" accept=".zip" hidden>
+  <p id="message" role="alert"></p>
+  <div id="choice" class="buttons"></div>
+</div>
+<main>
+  <section id="start" class="first-steps">
+    <h2 data-text="startTitle"></h2>
+    <ol>
+      <li data-text="startStepOpen"></li>
+      <li data-text="startStepChange"></li>
+      <li data-text="startStepDownload"></li>
+    </ol>
+  </section>
+  <div id="country" hidden>
+    <div class="forms-side">
+      <p id="cannot-edit" data-text="cannotEdit" hidden></p>
+      <div id="tabs" role="tablist"></div>
+      <p id="loses" class="note"></p>
+      <div id="form" class="forms" role="tabpanel"></div>
+    </div>
+    <div class="result">
+      <section id="verdict" aria-live="polite">
+        <h2><span id="name"></span> <code id="code"></code></h2>
+        <button type="button" id="download" class="main-button" data-icon="download" data-tip="downloadCountry" data-text="download"></button>
+        <p id="verdict-text"></p>
+        <p id="verdict-detail"></p>
+        <p id="changed" data-text="notDownloaded" hidden></p>
+      </section>
+      <div id="findings"></div>
+      <section class="preview">
+        <h2 data-text="plates"></h2>
+        <div id="plates"></div>
+        <p id="font-note"></p>
+        <p class="note" data-text="previewNote"></p>
+      </section>
+      <section>
+        <div class="heading"><h2 data-text="numbers"></h2><button type="button" id="other-numbers" data-tip="otherNumbers" data-text="otherNumbers"></button></div>
+        <p id="no-numbers" data-text="noNumbers"></p>
+        <label id="home"><span id="home-label"></span> <select id="home-region"></select></label>
+        <p id="numbers-note" class="note" data-text="numbersNote"></p>
+        <div id="samples"></div>
+      </section>
+    </div>
+  </div>
+</main>
+</div>
+<div id="part-vehicles" hidden>
+<div class="actions">
+  <div class="buttons">
+    <button type="button" id="choose-folder" data-icon="folder" data-tip="chooseFolder" data-text="chooseFolder"></button>
+    <button type="button" id="open-package" data-icon="archive" data-tip="openPackage" data-text="openPackage"></button>
+    <button type="button" id="about-folder" class="only-sign" data-icon="help" data-label="aboutFolder" data-tip="aboutFolder" aria-expanded="false" aria-controls="folder-steps" hidden></button>
+    <span id="vehicles-count" role="status"></span>
+    <button type="button" id="stop-reading" data-text="stop" hidden></button>
+  </div>
+  <div class="buttons">
+    <span id="positions-changed" role="status"></span>
+    <button type="button" id="step-back" data-icon="undo" data-tip="stepBack" data-text="stepBack" disabled></button>
+    <button type="button" id="open-positions" data-icon="file" data-tip="openPositions" data-text="openPositions"></button>
+    <button type="button" id="download-positions" class="main-button" data-icon="download" data-tip="downloadPositions" data-text="downloadPositions" disabled></button>
+  </div>
+  <input type="file" id="package-input" accept=".cok" hidden>
+  <input type="file" id="positions-input" accept=".json" hidden>
+  <p id="vehicles-message" role="alert"></p>
+</div>
+<main>
+  <section id="opened-positions" role="status" hidden>
+    <p id="opened-names"></p>
+    <p id="opened-stayed" class="note"></p>
+    <div id="opened-mistakes"><p data-text="positionsLeftOut"></p><ul id="opened-mistakes-list"></ul></div>
+  </section>
+  <section id="folder-steps" class="first-steps">
+    <p id="folder-opened"></p>
+    <h2 data-text="findYourVehicles"></h2>
+    <ol>
+      <li><span data-text="folderStepCopy"></span>
+        <div class="row"><code id="game-folder"></code><button type="button" id="copy-path" data-icon="copy" data-tip="copyPath" data-text="copyPath"></button><span id="copied" role="status"></span></div></li>
+      <li data-text="folderStepChoose"></li>
+      <li data-text="folderStepAllow"></li>
+    </ol>
+    <p id="no-folders" data-text="noFolders" hidden></p>
+    <p class="note" data-text="packageInstead"></p>
+  </section>
+  <div id="vehicles" hidden>
+    <div class="list-side">
+      <label class="field"><span class="label" data-text="searchVehicles"></span><input type="text" id="vehicle-search" autocomplete="off" spellcheck="false"></label>
+      <div id="vehicle-filter" class="buttons" role="group" data-label="filterVehicles"></div>
+      <ul id="vehicle-list"></ul>
+      <p id="nothing-found" data-text="nothingFound" hidden></p>
+      <button type="button" id="open-anyway" hidden></button>
+      <p id="not-opened" class="note"></p>
+      <details id="unreadable" hidden><summary id="unreadable-title"></summary><ul id="unreadable-list"></ul></details>
+    </div>
+    <div class="vehicle-side">
+      <p id="no-vehicle" data-text="chooseVehicle"></p>
+      <button type="button" id="other-vehicle" data-icon="list" data-text="otherVehicle"></button>
+      <div id="vehicle" hidden>
+        <section class="about-vehicle" aria-live="polite">
+          <h2 id="vehicle-name"></h2>
+          <p class="note"><span id="vehicle-mod"></span> <span id="vehicle-author"></span> <code id="vehicle-id"></code></p>
+          <p id="vehicle-state"></p>
+          <p id="vehicle-same" class="note"></p>
+          <p id="vehicle-followers" class="note"></p>
+          <ul id="vehicle-notes"></ul>
+        </section>
+        <section id="places-of-game" hidden>
+          <p id="places-of-game-text"></p>
+          <button type="button" id="take-places-of-game" class="main-button"></button>
+        </section>
+        <div id="model" class="model">
+        <div class="stage">
+        <div class="view"><canvas id="vehicle-view" tabindex="0" role="img"></canvas><svg id="plate-aim" aria-hidden="true"><path class="aim-edge"/><path class="aim-line"/></svg><p id="warning-front" class="plate-warning" aria-hidden="true" hidden></p><p id="warning-rear" class="plate-warning" aria-hidden="true" hidden></p></div>
+        <div class="under-view">
+          <div class="buttons" role="group" data-label="viewOfVehicle">
+            <button type="button" id="view-straight" data-tip="viewStraight" aria-pressed="true" data-text="viewStraight"></button>
+            <button type="button" id="view-free" data-tip="viewFree" aria-pressed="false" data-text="viewFree"></button>
+            <button type="button" id="zoom-out" data-label="zoomOut" data-tip="zoomOut">−</button>
+            <button type="button" id="zoom-in" data-label="zoomIn" data-tip="zoomIn">+</button>
+          </div>
+          <label class="choice-of-one" data-tip="plateOf"><span data-text="plateOf"></span> <select id="plate-country"></select></label>
+        </div>
+        <p id="click-note" role="status"></p>
+        </div>
+        <p id="view-help" class="note"></p>
+        <div id="place-form"></div>
+        <p class="note" data-text="vehicleViewNote"></p>
+        </div>
+        <div class="buttons">
+          <button type="button" id="give-places" data-tip="givePlaces" data-text="givePlaces"></button>
+          <button type="button" id="back-to-mod" data-tip="backToMod"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<footer>
+  <details>
+    <summary data-text="software"></summary>
+    <pre>{{SOFTWARE_LICENCES}}</pre>
+  </details>
+</footer>
+<div id="tip" role="tooltip" popover="manual"></div>
+<dialog id="give-dialog" aria-labelledby="give-title">
+  <h2 id="give-title"></h2>
+  <p class="note" data-text="givePlacesHelp"></p>
+  <label class="field"><span class="label" data-text="searchVehicles"></span><input type="text" id="give-search" autocomplete="off" spellcheck="false"></label>
+  <ul id="give-list"></ul>
+  <div class="buttons at-end">
+    <button type="button" id="give-close" data-text="close"></button>
+    <button type="button" id="give-now" class="main-button" data-text="apply"></button>
+  </div>
+</dialog>
+<dialog id="positions-dialog" aria-labelledby="positions-title">
+  <h2 id="positions-title" data-text="positionsTitle"></h2>
+  <div id="positions-verdict"></div>
+  <div id="positions-warned"><p data-text="positionsWarned"></p><ul id="positions-warned-list"></ul></div>
+  <p id="positions-unknown" class="note"></p>
+  <ol>
+    <li><span data-text="positionsStepFolder"></span> <div class="row"><code id="player-folder"></code><button type="button" id="copy-player-folder" data-icon="copy" data-tip="copyPath" data-text="copyPath"></button><span id="player-folder-copied" role="status"></span></div></li>
+    <li id="positions-step-file"></li>
+    <li data-text="positionsStepReload"></li>
+  </ol>
+  <p class="note" data-text="positionsReplace"></p>
+  <div class="buttons at-end">
+    <button type="button" id="positions-close" data-text="close"></button>
+    <button type="button" id="positions-now" autofocus class="main-button" data-text="downloadNow"></button>
+  </div>
+</dialog>
+<dialog id="download-dialog" aria-labelledby="download-title">
+  <h2 id="download-title" data-text="downloadTitle"></h2>
+  <div id="download-verdict"></div>
+  <p id="download-sources" data-text="checkSources"></p>
+  <p id="download-new-files" data-text="checkNewFiles"></p>
+  <ol id="steps"></ol>
+  <p class="note" data-text="ifMissing"></p>
+  <p class="note" data-text="codeOthers"></p>
+  <div class="buttons at-end">
+    <button type="button" id="download-close" data-text="close"></button>
+    <button type="button" id="download-now" class="main-button" data-text="downloadNow"></button>
+  </div>
+</dialog>
+<script type="application/json" id="embedded-data">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

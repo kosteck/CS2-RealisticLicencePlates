@@ -1,0 +1,119 @@
+{
+  "$schema": "../country-format-v1.schema.json",
+  "formatVersion": 1,
+  "code": "CHIRP",
+  "name": {
+    "en": "Chirperland (simple)"
+  },
+  "fonts": {
+    "plate": {
+      "file": "fonts/ChirperlandLicencePlate.ttf",
+      "capitalToJ": 1.0
+    }
+  },
+  "designs": {
+    "long": {
+      "width": 520,
+      "height": 114,
+      "background": "images/PlateLong.png",
+      "mask": "images/PlateLong_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "plate",
+          "left": 30,
+          "right": 222,
+          "middle": 57,
+          "capitalHeight": 80,
+          "colour": "#14202B"
+        },
+        {
+          "show": "row2",
+          "font": "plate",
+          "left": 298,
+          "right": 490,
+          "middle": 57,
+          "capitalHeight": 80,
+          "colour": "#14202B"
+        }
+      ]
+    },
+    "short": {
+      "width": 305,
+      "height": 114,
+      "background": "images/PlateShort.png",
+      "mask": "images/PlateShort_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "plate",
+          "left": 18,
+          "right": 122,
+          "middle": 57,
+          "capitalHeight": 76,
+          "colour": "#14202B"
+        },
+        {
+          "show": "row2",
+          "font": "plate",
+          "left": 183,
+          "right": 287,
+          "middle": 57,
+          "capitalHeight": 76,
+          "colour": "#14202B"
+        }
+      ]
+    },
+    "motorcycle": {
+      "width": 190,
+      "height": 150,
+      "background": "images/PlateMotorcycle.png",
+      "mask": "images/PlateMotorcycle_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "plate",
+          "left": 66,
+          "right": 180,
+          "middle": 43,
+          "capitalHeight": 52,
+          "colour": "#14202B"
+        },
+        {
+          "show": "row2",
+          "font": "plate",
+          "left": 66,
+          "right": 180,
+          "middle": 107,
+          "capitalHeight": 52,
+          "colour": "#14202B"
+        }
+      ]
+    }
+  },
+  "slots": {
+    "Front": "long",
+    "Rear": "long",
+    "NarrowFront": "short",
+    "NarrowRear": "short",
+    "Motorcycle": "motorcycle"
+  },
+  "letters": "ACDEFHJKLMNPRTUVWXYZ",
+  "numbers": {
+    "standard": [
+      {
+        "pattern": "L99 99L"
+      }
+    ],
+    "narrow": [
+      {
+        "pattern": "L9 9L"
+      }
+    ],
+    "motorcycle": [
+      {
+        "pattern": "L99 99L"
+      }
+    ]
+  }
+}

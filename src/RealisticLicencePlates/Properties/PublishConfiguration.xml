@@ -1,0 +1,48 @@
+<!-- Read by the toolchain of the game on publishing, see docs/cs2-rlp-how-to-publish-on-paradox-mods.md. Only the maintainer publishes; a build publishes nothing.
+     ModId is the mod published on 2026-12-31. It must stay: the profile PublishNewMod would make a second mod. -->
+<Publish>
+	<ModId Value="175678" />
+	<DisplayName Value="Realistic Licence Plates (WE Module)" />
+	<ShortDescription Value="Realistic licence plates for vehicles: every vehicle has its own number, made by the rules of the country you choose." />
+	<LongDescription>
+# Realistic Licence Plates
+
+Gives vehicles realistic licence plates, front and rear.
+
+- **Every vehicle has its own number**, made by the rules of the chosen country. It stays the same after saving and loading.
+- **Countries:** Poland, Germany, the United Kingdom, Ukraine and the fictional Chirperland (two designs).
+- **Options:** choose the country and the home region that most vehicles come from. Both take effect in the running city.
+- **Vehicles:** about 390, each version counted: 61 of the game and the rest from 152 mods. Cars, vans, services, buses, trucks, trailers and two-wheelers. The props that Find It makes of them have plates too.
+- **More vehicles:** place the plates yourself, on a page that shows the vehicle in 3D, or with a small text file. No programming needed.
+- **Your own country:** make it on the same page, or by hand as a folder with a description, pictures and a font. No programming needed.
+- **The page comes with the mod:** press "Open the editor for vehicles and countries" in the options. It opens in your browser and sends nothing anywhere.
+- **Reloading:** changes to both show up in the running city.
+
+## Needs
+
+Write Everywhere draws the plates. There is nothing to import into a city. Turn off other mods that put plates on the same vehicles, or they show two.
+
+## Before you remove this mod
+
+You can remove this mod at any time. Keep a copy of your save, turn the mod off, load the city and save it. The plates disappear, nothing else changes. Write Everywhere keeps a tiny unused entry in the save; it does no harm.
+
+Do you want to remove Write Everywhere too? Remove this mod first, then follow the advice of Write Everywhere.
+	</LongDescription>
+	<!-- Paths start at the project folder. -->
+	<Thumbnail Value="../../docs/cs2-rlp-visual-identity/cs2-rlp-paradox-mods-thumbnail.jpg" />
+	<!-- At most 10, at most 2 MB each, shown in this order. -->
+	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/01-cs2-rlp-one-car-six-plates.jpg" />
+	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/02-cs2-rlp-station-naleczow-own-numbers.jpg" />
+	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/03-cs2-rlp-front-and-rear-can-differ.jpg" />
+	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/04-cs2-rlp-motorcycles-four-countries.jpg" />
+	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/05-cs2-rlp-many-vehicles.jpg" />
+	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/06-cs2-rlp-vehicle-editor.jpg" />
+	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/07-cs2-rlp-country-editor.jpg" />
+	<Screenshot Value="../../docs/cs2-rlp-paradox-mods-screenshots/08-cs2-rlp-fictional-plates-two-designs.jpg" />
+	<Tag Value="Code Mod" />
+	<ModVersion Value="1.0.0" />
+	<!-- Tested only on 1.7.0f1. -->
+	<GameVersion Value="1.7.*" />
+	<ChangeLog Value="First public version: licence plates of Poland, Germany, the United Kingdom, Ukraine and the fictional Chirperland, with a page for placing plates on more vehicles and for making your own country." />
+	<Dependency Id="92908" />
+</Publish>

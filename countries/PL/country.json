@@ -1,0 +1,135 @@
+{
+  "$schema": "../country-format-v1.schema.json",
+  "formatVersion": 1,
+  "code": "PL",
+  "name": {
+    "en": "Poland",
+    "pl": "Polska"
+  },
+  "fonts": {
+    "car": {
+      "file": "fonts/PolishLicencePlate.ttf",
+      "capitalToJ": 1.0
+    },
+    "reduced": {
+      "file": "fonts/PolishLicencePlateReduced.ttf",
+      "capitalToJ": 1.0
+    },
+    "motorcycle": {
+      "file": "fonts/PolishLicencePlateMotorcycle.ttf",
+      "capitalToJ": 1.0
+    }
+  },
+  "designs": {
+    "long": {
+      "width": 520,
+      "height": 114,
+      "background": "images/PlateLong.png",
+      "mask": "images/PlateLong_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "car",
+          "left": 68,
+          "right": 489,
+          "middle": 57,
+          "capitalHeight": 80,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "short": {
+      "width": 305,
+      "height": 114,
+      "background": "images/PlateShort.png",
+      "mask": "images/PlateShort_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "reduced",
+          "left": 54,
+          "right": 283,
+          "middle": 57,
+          "capitalHeight": 80,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "motorcycle": {
+      "width": 190,
+      "height": 150,
+      "background": "images/PlateMotorcycle.png",
+      "mask": "images/PlateMotorcycle_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "motorcycle",
+          "left": 49,
+          "right": 177,
+          "middle": 42.5,
+          "capitalHeight": 45,
+          "colour": "#121212"
+        },
+        {
+          "show": "row2",
+          "font": "motorcycle",
+          "left": 18,
+          "right": 172,
+          "middle": 107.5,
+          "capitalHeight": 45,
+          "colour": "#121212"
+        }
+      ]
+    }
+  },
+  "slots": {
+    "Front": "long",
+    "Rear": "long",
+    "NarrowFront": "short",
+    "NarrowRear": "short",
+    "Motorcycle": "motorcycle"
+  },
+  "codeLists": {
+    "districts": {
+      "file": "codes/districts.csv"
+    }
+  },
+  "homeRegion": {
+    "list": "districts",
+    "label": {
+      "en": "Home district",
+      "pl": "Powiat"
+    },
+    "default": "Warszawa",
+    "share": 0.8
+  },
+  "letters": "ACEFGHJKLMNPRSTUVWXY",
+  "numbers": {
+    "standard": [
+      { "weight": 35, "codeLength": [2], "pattern": "{districts} 99999" },
+      { "weight": 30, "codeLength": [2], "pattern": "{districts} 9999L" },
+      { "weight": 20, "codeLength": [2], "pattern": "{districts} 999LL" },
+      { "weight": 15, "codeLength": [2], "pattern": "{districts} 9LL99" },
+      { "weight": 45, "codeLength": [3], "pattern": "{districts} L999" },
+      { "weight": 55, "codeLength": [3], "pattern": "{districts} 99LL" }
+    ],
+    "narrow": [
+      { "weight": 9, "pattern": "{districts.voivodeship} 999" },
+      { "weight": 15, "pattern": "{districts.voivodeship} 99L" },
+      { "weight": 15, "pattern": "{districts.voivodeship} 9L9" },
+      { "weight": 15, "pattern": "{districts.voivodeship} L99" },
+      { "weight": 16, "pattern": "{districts.voivodeship} 9LL" },
+      { "weight": 16, "pattern": "{districts.voivodeship} LL9" },
+      { "weight": 14, "pattern": "{districts.voivodeship} L9L" }
+    ],
+    "motorcycle": [
+      { "weight": 35, "codeLength": [2], "pattern": "{districts} 9999" },
+      { "weight": 25, "codeLength": [2], "pattern": "{districts} 999L" },
+      { "weight": 15, "codeLength": [2], "pattern": "{districts} 99L9" },
+      { "weight": 25, "codeLength": [2], "pattern": "{districts} 99LL" },
+      { "weight": 50, "codeLength": [3], "pattern": "{districts} 99LL" },
+      { "weight": 25, "codeLength": [3], "pattern": "{districts} 99L9" },
+      { "weight": 25, "codeLength": [3], "pattern": "{districts} L999" }
+    ]
+  }
+}

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CS2 vehicles with and without plates</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f4f6f8, #15181c); --card: light-dark(#fff, #1f242a); --text: light-dark(#1b2127, #e6eaee);
+  --muted: light-dark(#5a6672, #9aa7b4); --line: light-dark(#d9dfe5, #333b44); --accent: light-dark(#0b57a4, #7ab8f5); --picked: light-dark(#e3effb, #1d3247);
+  --good: light-dark(#14602f, #86dba6); --good-bg: light-dark(#dff3e5, #17382a); --todo: light-dark(#734a00, #f2c66d); --todo-bg: light-dark(#fcefcf, #3d3013);
+  --bad: light-dark(#9c2323, #f7a8a8); --bad-bg: light-dark(#fbe3e3, #45211f); --game: light-dark(#54379a, #c9b5f8); --game-bg: light-dark(#ebe5fa, #30274a); --plain-bg: light-dark(#e6ebf0, #2d343c); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+.wide { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+h1 { font-size: 24px; margin: 20px 0 4px; }
+h2 { font-size: 18px; margin: 28px 0 8px; }
+p { margin: 4px 0 12px; color: var(--muted); }
+form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+label.search { flex: 1 1 200px; }
+select, input, button { font: inherit; padding: 6px 8px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 6px; min-width: 0; max-width: 100%; }
+#author { width: 180px; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 12px 0; }
+#refresh::after { content: " ▸"; }
+#refresh[aria-expanded=true]::after { content: " ▾"; }
+#command { flex: 1 1 300px; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere; user-select: all; }
+#count { flex: 1 1 auto; }
+#list { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#list:empty { display: none; }
+.mod { display: grid; grid-template-columns: auto 88px minmax(0, 1fr) auto; gap: 14px; padding: 12px; }
+.mod + .mod { border-top: 1px solid var(--line); }
+.mod.hiddenMod h3 { color: var(--muted); }
+.mod.hiddenMod img { opacity: .45; }
+.mod.picked { background: var(--picked); box-shadow: inset 4px 0 var(--accent); }
+.mod img, .mod .none { width: 88px; height: 88px; object-fit: cover; border-radius: 6px; background: var(--line); }
+.mod > input, #selectAll { width: 18px; height: 18px; margin: 2px; accent-color: var(--accent); cursor: pointer; }
+.actions { display: flex; flex-direction: row-reverse; gap: 4px; align-items: start; }
+.actions .pick { width: 78px; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.actions .hide { width: 72px; border-color: transparent; background: none; color: var(--muted); }
+.actions .hide:hover { border-color: var(--line); color: var(--text); }
+#bulk { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 8px 12px; margin: 0; min-height: 52px; }
+#bulk label { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--text); cursor: pointer; }
+.head { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.mod h3 { font-size: 16px; margin: 0 4px 0 0; overflow-wrap: anywhere; }
+.tag { padding: 1px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 600; line-height: 18px; color: var(--muted); background: var(--plain-bg); }
+.tag.good { color: var(--good); background: var(--good-bg); } .tag.todo { color: var(--todo); background: var(--todo-bg); }
+.tag.bad { color: var(--bad); background: var(--bad-bg); } .tag.game { color: var(--game); background: var(--game-bg); }
+.about { font-size: 13px; color: var(--muted); margin: 2px 0 8px; overflow-wrap: anywhere; }
+a, button.link { color: var(--accent); }
+.about a, .about button.link { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.about a:hover, .about button.link:hover { color: var(--accent); }
+button.link { padding: 0; border: 0; background: none; text-decoration: underline; }
+ul { list-style: none; margin: 0; padding: 0; }
+.mod li { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 2px 0; }
+.prefab { flex: 1 1 200px; overflow-wrap: anywhere; font: 13px ui-monospace, monospace; }
+.type { flex: 0 1 170px; color: var(--muted); font-size: 13px; }
+.status { flex: 0 0 130px; }
+[hidden] { display: none !important; }
+#tray { position: sticky; bottom: 0; background: var(--card); border-top: 2px solid var(--accent); padding: 10px 0; margin-top: 24px; }
+#tray .bar { margin: 0; }
+#ids { display: flex; flex-wrap: wrap; gap: 6px; max-height: 108px; overflow: auto; margin-top: 8px; }
+#ids:empty { display: none; }
+#ids button { font-size: 13px; padding: 3px 8px; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 620px) { .mod { grid-template-columns: auto 56px minmax(0, 1fr); } .mod img, .mod .none { width: 56px; height: 56px; } #bulk { position: static; } .actions { grid-column: 3; flex-direction: row; } #tray { padding: 6px 0; } #ids { max-height: 64px; } }
+</style>
+</head>
+<body>
+<header class="wide">
+  <h1>Vehicles with and without plates</h1>
+  <p>Road vehicles on Paradox Mods. Trains, trams, ships and aircraft are left out. Playsets read <span id="made"></span>, list of Paradox Mods <span id="catalogue"></span>. <button type="button" class="link" id="refresh" aria-expanded="false" aria-controls="refreshHelp">Refresh</button></p>
+  <div id="refreshHelp" hidden>
+    <p>This page cannot run anything itself. Run this command in PowerShell, then reload the page. It reads your playsets and the list of Paradox Mods again.</p>
+    <div class="bar"><code id="command"></code><button type="button" id="copyCommand">Copy command</button><span id="commandCopied" role="status"></span></div>
+  </div>
+  <form>
+    <label>Playset <select id="playset"></select></label>
+    <label>Mods <select id="where">
+      <option value="in">turned on in this playset</option><option value="out">not turned on in this playset</option>
+      <option value="subscribed">in any of my playsets</option><option value="new">in none of my playsets</option><option value="all">all</option><option value="picked">picked</option></select></label>
+    <label>Plates <select id="status"><option value="">any</option></select></label>
+    <label>Hidden mods <select id="hiddenMods"><option value="without">leave out</option><option value="with">show too</option><option value="only">show only these</option></select></label>
+    <label>Author <select id="author"><option value="">any</option></select></label>
+    <label>Sort by <select id="sort"><option value="name">name</option><option value="author">author</option><option value="updated">last update</option></select></label>
+    <label class="search">Search <input id="search" type="search" placeholder="mod, ID, prefab or author"></label>
+  </form>
+  <div class="bar"><span id="count" role="status"></span><button type="button" id="reset">Reset filters</button></div>
+</header>
+<main class="wide">
+  <div class="bar" id="bulk" role="group" aria-label="Selected mods">
+    <label><input type="checkbox" id="selectAll"> <span id="selected"></span></label>
+    <button type="button" id="pickSelected">Pick</button><button type="button" id="unpickSelected">Remove from picked</button>
+    <button type="button" id="hideSelected">Hide</button><button type="button" id="unhideSelected">Unhide</button>
+    <span id="done" role="status"></span><button type="button" class="link" id="undo" hidden>Undo</button>
+  </div>
+  <div id="list"></div>
+  <h2>Vehicles of the game with plates</h2>
+  <p>Always there, no mod needed. Vehicles of the game without plates, such as those for farming, forestry and mining, are not listed.</p>
+  <p id="game"></p>
+</main>
+<section id="tray" aria-label="Picked mods">
+  <div class="wide">
+    <div class="bar"><strong id="picked"></strong>
+      <button type="button" id="copy">Copy IDs</button>
+      <label style="display:flex; align-items:center; gap:6px">separated by <select id="separator"><option value=" ">spaces</option><option value=", ">commas</option><option value="&#10;">new lines</option></select></label>
+      <button type="button" id="clear">Clear</button><span id="copied" role="status"></span></div>
+    <div id="ids"></div>
+  </div>
+</section>
+<script>
+const data = /*DATA*/null;
+const STATUS = { supported: "Has plates", found: "No plates, position found, unchecked", vanilla: "No plates, model of the game", open: "No plates, no position", unknown: "No plates, mod not downloaded" };
+const TAG = { supported: ["good", "Has plates"], found: ["todo", "Position found"], vanilla: ["game", "Game model"], open: ["bad", "No position"], unknown: ["", "Not downloaded"] };
+const STORE = "cs2-vehicles-with-and-without-plates-picked", STORE_HIDDEN = "cs2-vehicles-with-and-without-plates-hidden";
+const $ = id => document.getElementById(id);
+const make = (tag, className, text) => { const e = document.createElement(tag); if (className) e.className = className; if (text != null) e.textContent = text; return e; };
+const option = (value, text) => { const e = make("option", "", text); e.value = value; return e; };
+const tag = ([kind, text], title) => { const e = make("span", "tag " + kind, text); if (title) e.title = title; return e; };
+const words = type => type.split(", ").map(t => t.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase()).join(", ");
+const byId = new Map(data.mods.map(m => [m.id, m]));
+
+// Both lists survive a reload and a newly made page, if the browser allows storage for local files. No mod is in both.
+const stored = key => { try { return new Set(JSON.parse(localStorage.getItem(key)) || []); } catch { return new Set(); } };
+let picked = stored(STORE), hidden = stored(STORE_HIDDEN);
+const selected = new Set();   // only mods that are shown
+let before = null;            // both lists before the last hiding, for "Undo"
+let shown = [];
+
+$("made").textContent = data.made;
+$("catalogue").textContent = data.catalogue;
+$("command").textContent = data.command;
+$("game").textContent = data.game.join(", ");
+for (const [id, name] of Object.entries(data.playsets)) $("playset").append(option(id, name + (id === data.active ? " (active)" : "")));
+$("status").append(option("none", "no plates (all kinds)"), ...Object.entries(STATUS).map(([k, v]) => option(k, v)));
+const modsOfAuthor = new Map();
+for (const m of data.mods) modsOfAuthor.set(m.author, (modsOfAuthor.get(m.author) || 0) + 1);
+$("author").append(...[...modsOfAuthor].sort((a, b) => a[0].localeCompare(b[0])).map(([name, n]) => option(name, `${name} (${n})`)));
+
+function pick(ids) { for (const id of ids) { picked.add(id); hidden.delete(id); } changed(); }
+function unpick(ids) { for (const id of ids) picked.delete(id); changed(); }
+function hide(ids) {
+  const old = [new Set(picked), new Set(hidden)];
+  for (const id of ids) { hidden.add(id); picked.delete(id); }
+  changed(`Hidden: ${ids.length === 1 ? byId.get(ids[0]).name : ids.length + " mods"}.`, old);
+}
+function unhide(ids) { for (const id of ids) hidden.delete(id); changed(); }
+
+function changed(message = "", old = null) {
+  try { localStorage.setItem(STORE, JSON.stringify([...picked])); localStorage.setItem(STORE_HIDDEN, JSON.stringify([...hidden])); } catch { }
+  before = old;
+  $("done").textContent = message;
+  $("undo").hidden = !old;
+  const focused = document.activeElement?.closest(".mod"), place = focused && [...$("list").children].indexOf(focused), action = document.activeElement?.className;
+  if (shown.every(([m]) => isShown(m))) update(); else show();
+  if (focused && !focused.isConnected) {   // keep the keyboard's place in the list
+    const card = byCard(focused.dataset.id) || $("list").children[Math.min(place, $("list").children.length - 1)];
+    (card?.querySelector("." + (action || "hide")) || $("search")).focus({ preventScroll: true });
+  }
+}
+const byCard = id => [...$("list").children].find(c => c.dataset.id === id);
+
+function modCard(mod, vehicles) {
+  const card = make("article", "mod"), body = make("div"), about = make("div", "about"), link = make("a", "", mod.id), list = make("ul"), author = make("button", "link", mod.author);
+  card.dataset.id = mod.id;
+  const tick = make("input"), actions = make("div", "actions"), pickIt = make("button", "pick"), hideIt = make("button", "hide");
+  tick.type = "checkbox"; tick.setAttribute("aria-label", `Select ${mod.name}`);
+  tick.onchange = () => { tick.checked ? selected.add(mod.id) : selected.delete(mod.id); update(); };
+  pickIt.type = hideIt.type = "button";
+  pickIt.onclick = () => (picked.has(mod.id) ? unpick : pick)([mod.id]);
+  hideIt.onclick = () => (hidden.has(mod.id) ? unhide : hide)([mod.id]);
+  actions.append(pickIt, hideIt);
+  const picture = make(mod.picture ? "img" : "div", mod.picture ? "" : "none");
+  if (mod.picture) { picture.alt = ""; picture.loading = "lazy"; picture.onerror = () => picture.replaceWith(make("div", "none")); picture.src = mod.picture; }
+  link.href = `https://mods.paradoxplaza.com/mods/${encodeURIComponent(mod.id)}/Windows`;
+  link.target = "_blank"; link.rel = "noopener";
+  author.type = "button"; author.title = "Show only this author";
+  author.onclick = () => { $("author").value = mod.author; show(); };
+  const head = make("div", "head"), current = $("playset").value;
+  head.append(make("h3", "", mod.name));
+  for (const p of [...mod.playsets].sort((a, b) => (b === current) - (a === current))) head.append(tag([p === current ? "good" : "", data.playsets[p]], "Turned on in this playset"));
+  if (!mod.playsets.length) head.append(mod.subscribed ? tag(["todo", "Turned off in all my playsets"]) : tag(["bad", "In none of my playsets"], "Prefabs and plate places are known only for downloaded mods"));
+  // Prefabs of the same type and state share a line. A mod that is not downloaded has none.
+  const groups = new Map(), types = [];
+  for (const v of vehicles) {
+    if (!v.prefab) { types.push(words(v.type)); if (mod.subscribed) head.append(tag(TAG.unknown)); continue; }
+    const key = v.type + "|" + v.status;
+    groups.has(key) ? groups.get(key).push(v) : groups.set(key, [v]);
+  }
+  for (const [first, ...rest] of groups.values()) {
+    const row = make("li"), state = make("span", "status");
+    state.append(tag(TAG[first.status], STATUS[first.status]));
+    row.append(make("code", "prefab", [first, ...rest].map(v => v.prefab).join(", ")), make("span", "type", words(first.type)), state);
+    list.append(row);
+  }
+  about.append("by ", author, " · ID ", link, ` · updated ${mod.updated}`, ...types.map(type => " · " + type));
+  body.append(head, about, list);
+  card.append(tick, picture, body, actions);
+  return card;
+}
+
+const isShown = mod => ({ without: !hidden.has(mod.id), with: true, only: hidden.has(mod.id) })[$("hiddenMods").value];
+
+function show() {
+  const playset = $("playset").value, where = $("where").value, status = $("status").value, author = $("author").value, text = $("search").value.trim().toLowerCase();
+  const isWanted = { in: m => m.playsets.includes(playset), out: m => !m.playsets.includes(playset), subscribed: m => m.subscribed, new: m => !m.subscribed, all: () => true, picked: m => picked.has(m.id) }[where];
+  shown = [];
+  let leftOut = 0;
+  for (const mod of data.mods) {
+    if (!isWanted(mod) || author && mod.author !== author) continue;
+    const modMatches = `${mod.author}\n${mod.name}\n${mod.id}`.toLowerCase().includes(text);
+    const vehicles = mod.vehicles.filter(v => (!status || (status === "none" ? v.status !== "supported" : v.status === status)) && (modMatches || (v.prefab || "").toLowerCase().includes(text)));
+    if (!vehicles.length) continue;
+    if (isShown(mod)) shown.push([mod, vehicles]); else if (hidden.has(mod.id)) leftOut++;
+  }
+  const by = (key, direction = 1) => (a, b) => direction * a[0][key].localeCompare(b[0][key]) || a[0].name.localeCompare(b[0].name);
+  shown.sort($("sort").value === "updated" ? by("updated", -1) : by($("sort").value));
+  const known = shown.flatMap(s => s[1]).filter(v => v.prefab);
+  $("count").textContent = shown.length ? `Mods: ${shown.length}, not downloaded: ${shown.filter(s => s[1].some(v => !v.prefab)).length}. Known vehicles: ${known.length}, with plates: ${known.filter(v => v.status === "supported").length}.` : "No vehicle matches these filters.";
+  if (leftOut) $("count").textContent += ` Hidden mods left out: ${leftOut}.`;
+  $("list").replaceChildren(...shown.map(([mod, vehicles]) => modCard(mod, vehicles)));
+  const visible = new Set(shown.map(([m]) => m.id));
+  for (const id of [...selected]) if (!visible.has(id)) selected.delete(id);
+  update();
+}
+
+function update() {
+  for (const card of $("list").children) {
+    const id = card.dataset.id, name = byId.get(id).name, isPicked = picked.has(id), isHidden = hidden.has(id);
+    const [pickIt, hideIt] = card.lastChild.children;
+    card.classList.toggle("picked", isPicked);
+    if (card.classList.toggle("hiddenMod", isHidden) !== !!card.querySelector(".isHidden")) {
+      if (isHidden) { const e = tag(["", "Hidden"]); e.classList.add("isHidden"); card.querySelector(".head").append(e); } else card.querySelector(".isHidden").remove();
+    }
+    card.firstChild.checked = selected.has(id);
+    pickIt.textContent = isPicked ? "Remove" : "Pick";
+    pickIt.setAttribute("aria-label", isPicked ? `Remove ${name} from picked` : `Pick ${name}`);
+    hideIt.textContent = isHidden ? "Unhide" : "Hide";
+    hideIt.setAttribute("aria-label", `${hideIt.textContent} ${name}`);
+  }
+  const ids = [...selected];
+  $("selected").textContent = ids.length ? `Selected: ${ids.length} of ${shown.length}` : `Select all shown (${shown.length})`;
+  $("selectAll").checked = ids.length > 0 && ids.length === shown.length;
+  $("selectAll").indeterminate = ids.length > 0 && ids.length < shown.length;
+  $("selectAll").disabled = !shown.length;
+  $("pickSelected").hidden = ids.every(id => picked.has(id));
+  $("unpickSelected").hidden = !ids.some(id => picked.has(id));
+  $("hideSelected").hidden = ids.every(id => hidden.has(id));
+  $("unhideSelected").hidden = !ids.some(id => hidden.has(id));
+  if (document.activeElement?.hidden) $("selectAll").focus({ preventScroll: true });   // the used button is gone
+  $("tray").hidden = !picked.size;
+  $("picked").textContent = `Picked: ${picked.size}`;
+  $("copy").disabled = $("clear").disabled = !picked.size;
+  $("copied").textContent = "";
+  $("ids").replaceChildren(...[...picked].map(id => {
+    const chip = make("button", "", `${id} ${byId.get(id)?.name ?? ""} ✕`);
+    chip.type = "button"; chip.title = "Remove from the list";
+    chip.onclick = () => unpick([id]);
+    return chip;
+  }));
+}
+
+async function copy(text, message, status) {
+  let done = true;
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const area = make("textarea"); area.value = text; document.body.append(area); area.select();
+    done = document.execCommand("copy"); area.remove();
+  }
+  status.textContent = done ? message : "The browser did not allow copying.";
+}
+
+function reset() {
+  document.querySelector("form").reset();
+  $("playset").value = data.active;
+  show();
+}
+
+document.querySelector("form").addEventListener("input", show);
+document.querySelector("form").addEventListener("submit", e => e.preventDefault());
+$("reset").onclick = reset;
+$("selectAll").onchange = () => { for (const [m] of shown) $("selectAll").checked ? selected.add(m.id) : selected.delete(m.id); update(); };
+$("pickSelected").onclick = () => pick([...selected]);
+$("unpickSelected").onclick = () => unpick([...selected]);
+$("hideSelected").onclick = () => hide([...selected].filter(id => !hidden.has(id)));
+$("unhideSelected").onclick = () => unhide([...selected]);
+$("undo").onclick = () => { [picked, hidden] = before; changed(); show(); };
+$("clear").onclick = () => unpick([...picked]);
+$("copy").onclick = () => copy([...picked].join($("separator").value), `Copied ${picked.size}.`, $("copied"));
+$("refresh").onclick = () => $("refresh").setAttribute("aria-expanded", !($("refreshHelp").hidden = !$("refreshHelp").hidden));
+$("copyCommand").onclick = () => copy(data.command, "Copied.", $("commandCopied"));
+reset();
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+{
+  "formatVersion": 1,
+  "code": "TEST",
+  "name": "Test country",
+  "fonts": {
+    "plate": {
+      "file": "fonts/PolishLicencePlate.ttf",
+      "capitalToJ": 1.0
+    },
+    "narrow": {
+      "file": "fonts/PolishLicencePlateReduced.ttf",
+      "capitalToJ": 1.0
+    }
+  },
+  "designs": {
+    "front": {
+      "width": 440,
+      "height": 114,
+      "background": "images/TestFrontWhite.png",
+      "mask": "images/TestFrontWhite_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "plate",
+          "left": 20,
+          "right": 420,
+          "middle": 57,
+          "capitalHeight": 80,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "rear": {
+      "width": 520,
+      "height": 114,
+      "background": "images/TestRearYellow.png",
+      "mask": "images/TestRearYellow_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "plate",
+          "left": 20,
+          "right": 500,
+          "middle": 57,
+          "capitalHeight": 80,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "narrowFront": {
+      "width": 280,
+      "height": 114,
+      "background": "images/TestNarrowFrontWhite.png",
+      "mask": "images/TestNarrowFrontWhite_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "narrow",
+          "left": 20,
+          "right": 260,
+          "middle": 57,
+          "capitalHeight": 80,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "narrowRear": {
+      "width": 305,
+      "height": 114,
+      "background": "images/TestNarrowRearYellow.png",
+      "mask": "images/TestNarrowRearYellow_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "narrow",
+          "left": 20,
+          "right": 285,
+          "middle": 57,
+          "capitalHeight": 80,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "motorcycle": {
+      "width": 190,
+      "height": 150,
+      "background": "images/TestMotorcycleYellow.png",
+      "mask": "images/TestMotorcycleYellow_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "plate",
+          "left": 18,
+          "right": 172,
+          "middle": 42.5,
+          "capitalHeight": 45,
+          "colour": "#121212"
+        },
+        {
+          "show": "row2",
+          "font": "plate",
+          "left": 18,
+          "right": 172,
+          "middle": 107.5,
+          "capitalHeight": 45,
+          "colour": "#121212"
+        }
+      ]
+    }
+  },
+  "slots": {
+    "Front": "front",
+    "Rear": "rear",
+    "NarrowFront": "narrowFront",
+    "NarrowRear": "narrowRear",
+    "Motorcycle": "motorcycle"
+  },
+  "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+  "numbers": {
+    "standard": [
+      {
+        "parts": [
+          {
+            "letters": 2
+          },
+          {
+            "gap": true
+          },
+          {
+            "digits": 5
+          }
+        ]
+      }
+    ],
+    "narrow": [
+      {
+        "parts": [
+          {
+            "letters": 2
+          },
+          {
+            "gap": true
+          },
+          {
+            "digits": 3
+          }
+        ]
+      }
+    ],
+    "motorcycle": [
+      {
+        "parts": [
+          {
+            "letters": 2
+          },
+          {
+            "gap": true
+          },
+          {
+            "digits": 4
+          }
+        ]
+      }
+    ]
+  }
+}

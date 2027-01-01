@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vehicle positions of the mod Realistic Licence Plates, format version 1",
+  "description": "Helps editors with files that say where the plates sit on vehicles and props. The mod checks more than this file can describe, e.g. whether \"sameAs\" leads to an entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "vehicles"],
+  "properties": {
+    "$schema": { "type": "string", "description": "Path to this file, so that editors can help." },
+    "formatVersion": { "enum": [1], "description": "Version of the format." },
+    "vehicles": { "type": "array", "description": "Any number of vehicles and props.", "items": { "$ref": "#/definitions/entry" } }
+  },
+  "definitions": {
+    "prefabName": { "type": "string", "minLength": 1, "maxLength": 150, "pattern": "^[^<>:\"/\\\\|?*\\u0000-\\u001f]*[^<>:\"/\\\\|?*\\u0000-\\u001f\\s][^<>:\"/\\\\|?*\\u0000-\\u001f]*$" },
+    "entry": {
+      "type": "object",
+      "description": "Places of its own (kind with front or rear), the same as another prefab (sameAs), or no plates (plates: false).",
+      "additionalProperties": false,
+      "required": ["prefab"],
+      "oneOf": [
+        { "required": ["kind"], "anyOf": [{ "required": ["front"] }, { "required": ["rear"] }] },
+        { "required": ["sameAs"] },
+        { "required": ["plates"] }
+      ],
+      "properties": {
+        "prefab": { "$ref": "#/definitions/prefabName", "description": "Name of the prefab, exactly as in the game." },
+        "kind": { "enum": ["standard", "narrow", "motorcycle"], "description": "standard: long plates. narrow: little room. motorcycle: rear only." },
+        "front": { "$ref": "#/definitions/place", "description": "Place of the front plate." },
+        "rear": { "$ref": "#/definitions/place", "description": "Place of the rear plate." },
+        "sameAs": { "$ref": "#/definitions/prefabName", "description": "Takes the whole configuration of this other prefab." },
+        "plates": { "enum": [false], "description": "false: this prefab gets no plates." },
+        "source": { "type": "string", "description": "Where the values come from. For information only." },
+        "pdxModId": { "type": "integer", "description": "Number of the vehicle's mod on Paradox Mods. For information only." },
+        "comment": { "type": "string", "description": "For information only." }
+      }
+    },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "tiltUpDegrees"],
+      "properties": {
+        "position": {
+          "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" },
+          "description": "x (right, -3 to 3), y (up, 0 to 6), z (to the front, -30 to 30) in metres from the origin of the model: the centre of the plate."
+        },
+        "tiltUpDegrees": { "type": "number", "minimum": -60, "maximum": 60, "description": "How far the plate looks up." },
+        "turnRightDegrees": { "type": "number", "minimum": -90, "maximum": 90, "description": "How far the plate is turned to the right of the vehicle, negative to the left. Left out: 0, straight ahead or back." },
+        "measuredSizeMeters": { "type": "array", "items": { "type": "number" }, "description": "Size of the plate on the model. For information only." }
+      }
+    }
+  }
+}

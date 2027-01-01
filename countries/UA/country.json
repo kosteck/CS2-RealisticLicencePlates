@@ -1,0 +1,124 @@
+{
+  "$schema": "../country-format-v1.schema.json",
+  "formatVersion": 1,
+  "code": "UA",
+  "name": {
+    "en": "Ukraine",
+    "uk": "Україна",
+    "pl": "Ukraina"
+  },
+  "fonts": {
+    "plate": {
+      "file": "fonts/UkrainianLicensePlateFont-Regular.ttf",
+      "capitalToJ": 1.0
+    }
+  },
+  "designs": {
+    "oneLine": {
+      "width": 520,
+      "height": 112,
+      "background": "images/PlateOneLine.png",
+      "mask": "images/PlateOneLine_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "plate",
+          "left": 49,
+          "right": 509,
+          "middle": 56,
+          "capitalHeight": 70,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "reduced": {
+      "width": 228,
+      "height": 114,
+      "background": "images/PlateReduced.png",
+      "mask": "images/PlateReduced_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "plate",
+          "left": 40,
+          "right": 218,
+          "middle": 30,
+          "capitalHeight": 30.4,
+          "colour": "#121212"
+        },
+        {
+          "show": "row2",
+          "font": "plate",
+          "left": 40,
+          "right": 218,
+          "middle": 78,
+          "capitalHeight": 44,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "motorcycle": {
+      "width": 184,
+      "height": 150,
+      "background": "images/PlateMotorcycle.png",
+      "mask": "images/PlateMotorcycle_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "plate",
+          "left": 47,
+          "right": 174,
+          "middle": 44.5,
+          "capitalHeight": 39.5,
+          "colour": "#121212"
+        },
+        {
+          "show": "row2",
+          "font": "plate",
+          "left": 47,
+          "right": 174,
+          "middle": 105.5,
+          "capitalHeight": 39.5,
+          "colour": "#121212"
+        }
+      ]
+    }
+  },
+  "slots": {
+    "Front": "oneLine",
+    "Rear": "oneLine",
+    "NarrowFront": "reduced",
+    "NarrowRear": "reduced",
+    "Motorcycle": "motorcycle"
+  },
+  "codeLists": {
+    "regions": {
+      "file": "codes/regions.csv"
+    }
+  },
+  "homeRegion": {
+    "list": "regions",
+    "label": {
+      "en": "Home region",
+      "uk": "Регіон реєстрації",
+      "pl": "Region rejestracji"
+    },
+    "default": "Kyiv",
+    "share": 0.8
+  },
+  "letters": "ABCEHIKMOPTX",
+  "numbers": {
+    "standard": [
+      { "weight": 97, "pattern": "{regions} 9999 LL" },
+      { "weight": 3, "parts": [{"text": "DI"}, {"gap": true}, {"digits": 4}, {"gap": true}, {"letters": 2}] }
+    ],
+    "narrow": [
+      { "weight": 97, "parts": [{"code": "regions"}, {"gap": true}, {"gap": true}, {"gap": true}, {"letters": 2}, {"rowBreak": true}, {"digits": 4}] },
+      { "weight": 3, "parts": [{"text": "DI"}, {"gap": true}, {"gap": true}, {"gap": true}, {"letters": 2}, {"rowBreak": true}, {"digits": 4}] }
+    ],
+    "motorcycle": [
+      { "weight": 60, "parts": [{"code": "regions"}, {"letters": 2}, {"rowBreak": true}, {"digits": 4}] },
+      { "weight": 40, "parts": [{"code": "regions"}, {"letters": 1, "set": "JL"}, {"letters": 1, "set": "ABCDEFGHIJKLMNOPRSTUVXYZ"}, {"rowBreak": true}, {"digits": 4}] }
+    ]
+  }
+}

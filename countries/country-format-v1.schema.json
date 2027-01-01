@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Country of the mod Realistic Licence Plates, format version 1",
+  "description": "Helps editors with country.json. The mod checks more than this file can describe, e.g. whether files exist and fonts have all characters.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "code", "name", "fonts", "designs", "slots", "numbers"],
+  "properties": {
+    "$schema": { "type": "string", "description": "Path to this file, so that editors can help." },
+    "formatVersion": { "enum": [1], "description": "Version of the country format." },
+    "code": { "type": "string", "pattern": "^[A-Z0-9_]{2,10}$", "description": "Same as the name of the folder." },
+    "name": { "$ref": "#/definitions/text", "description": "Name of the country in the options." },
+    "fonts": {
+      "type": "object",
+      "description": "Fonts by a name of your choice.",
+      "propertyNames": { "pattern": "^[A-Za-z0-9_]{1,12}$" },
+      "additionalProperties": { "$ref": "#/definitions/font" }
+    },
+    "designs": {
+      "type": "object",
+      "description": "Plates by a name of your choice.",
+      "additionalProperties": { "$ref": "#/definitions/design" }
+    },
+    "slots": {
+      "type": "object",
+      "description": "Which design goes to which place. A missing place stays without a plate.",
+      "additionalProperties": false,
+      "properties": {
+        "Front": { "type": "string", "description": "Front of most vehicles, up to 520 x 114 mm." },
+        "Rear": { "type": "string", "description": "Rear of most vehicles, up to 520 x 114 mm." },
+        "NarrowFront": { "type": "string", "description": "Front of vehicles with little room, up to 305 x 114 mm." },
+        "NarrowRear": { "type": "string", "description": "Rear of vehicles with little room, up to 305 x 114 mm." },
+        "Motorcycle": { "type": "string", "description": "Rear of motorcycles, up to 190 x 150 mm." }
+      }
+    },
+    "codeLists": {
+      "type": "object",
+      "description": "Lists of codes, e.g. districts, by a name of your choice.",
+      "additionalProperties": { "$ref": "#/definitions/codeList" }
+    },
+    "homeRegion": { "$ref": "#/definitions/homeRegion", "description": "Lets the player choose where most vehicles come from." },
+    "numbers": {
+      "type": "object",
+      "description": "Patterns of the numbers for each kind of plate.",
+      "additionalProperties": false,
+      "properties": {
+        "standard": { "$ref": "#/definitions/patterns", "description": "For the places Front and Rear." },
+        "narrow": { "$ref": "#/definitions/patterns", "description": "For the places NarrowFront and NarrowRear." },
+        "motorcycle": { "$ref": "#/definitions/patterns", "description": "For the place Motorcycle." }
+      }
+    },
+    "letters": { "type": "string", "minLength": 1, "description": "Letters that L and parts with letters choose from. Default: A to Z." },
+    "forbidden": {
+      "type": "array",
+      "description": "Regular expressions. A number that matches one of them is drawn again.",
+      "items": { "type": "string" }
+    }
+  },
+  "definitions": {
+    "text": {
+      "description": "One text, or a text for each language. English (en) is required then.",
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "object", "required": ["en"], "additionalProperties": { "type": "string" } }
+      ]
+    },
+    "font": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "capitalToJ"],
+      "properties": {
+        "file": { "type": "string", "description": "TrueType font (.ttf), path inside the folder." },
+        "capitalToJ": { "type": "number", "minimum": 0.1, "maximum": 10, "description": "Height of the capitals divided by the height of the small j, both above the baseline." }
+      }
+    },
+    "design": {
+      "type": "object",
+      "description": "One plate. Sizes in millimetres.",
+      "additionalProperties": false,
+      "required": ["width", "height", "background", "texts"],
+      "properties": {
+        "width": { "type": "number", "minimum": 1, "maximum": 2000 },
+        "height": { "type": "number", "minimum": 1, "maximum": 2000 },
+        "background": { "type": "string", "pattern": "\\.[pP][nN][gG]$", "description": "PNG, path inside the folder." },
+        "mask": { "type": "string", "pattern": "_MaskMap\\.png$", "description": "Optional surface image: name of the background plus _MaskMap." },
+        "texts": { "type": "array", "items": { "$ref": "#/definitions/plateText" } }
+      }
+    },
+    "plateText": {
+      "type": "object",
+      "description": "One text field, in millimetres from the top left corner of the plate.",
+      "additionalProperties": false,
+      "required": ["show", "font", "left", "right", "middle", "capitalHeight", "colour"],
+      "properties": {
+        "show": { "enum": ["number", "row1", "row2"], "description": "The whole number, or its part before or after the row break." },
+        "font": { "type": "string", "description": "Name of a font from fonts." },
+        "left": { "type": "number", "minimum": 0 },
+        "right": { "type": "number", "minimum": 0 },
+        "middle": { "type": "number", "minimum": 0, "description": "Height of the middle of the text below the top edge." },
+        "capitalHeight": { "type": "number", "minimum": 1 },
+        "colour": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "codeList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file"],
+      "properties": {
+        "file": { "type": "string", "description": "CSV with the columns name, codes and optionally weight and others, path inside the folder." }
+      }
+    },
+    "homeRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["list", "label", "default", "share"],
+      "properties": {
+        "list": { "type": "string", "description": "Name of a list from codeLists." },
+        "label": { "$ref": "#/definitions/text", "description": "Label in the options, e.g. Home district." },
+        "default": { "type": "string", "description": "Name of an entry of the list." },
+        "share": { "type": "number", "minimum": 0, "maximum": 1, "description": "Share of the vehicles from the home region, 0.8 is 80 %." }
+      }
+    },
+    "patterns": { "type": "array", "items": { "$ref": "#/definitions/numberPattern" } },
+    "numberPattern": {
+      "type": "object",
+      "description": "Either pattern or parts.",
+      "additionalProperties": false,
+      "oneOf": [{ "required": ["pattern"] }, { "required": ["parts"] }],
+      "properties": {
+        "weight": { "type": "number", "exclusiveMinimum": 0, "description": "How often the pattern is used compared with the others. Default: 1." },
+        "codeLength": { "type": "array", "items": { "type": "integer" }, "description": "Only for codes with these lengths." },
+        "pattern": {
+          "type": "string",
+          "pattern": "^(9{1,9}|L{1,9}| |\\{[^{}. ]+(\\.[^{}. ]+)?\\})+$",
+          "description": "9 = digit, L = letter, space = gap, {list} = code, {list.column} = another column of the list. Example: {districts} 99LL"
+        },
+        "parts": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/patternPart" } }
+      }
+    },
+    "patternPart": {
+      "type": "object",
+      "description": "Exactly one of text, digits, from and to, letters, code, gap, rowBreak.",
+      "additionalProperties": false,
+      "oneOf": [
+        { "required": ["text"] },
+        { "required": ["digits"] },
+        { "required": ["from", "to"] },
+        { "required": ["letters"] },
+        { "required": ["code"] },
+        { "required": ["gap"] },
+        { "required": ["rowBreak"] }
+      ],
+      "properties": {
+        "text": { "type": "string", "description": "Fixed text." },
+        "digits": { "type": "integer", "minimum": 1, "maximum": 9, "description": "Number with leading zeros and this many digits." },
+        "allowZero": { "type": "boolean", "description": "With digits: allows a number of zeros only." },
+        "from": { "type": "integer", "minimum": 0, "description": "Smallest number, without leading zeros." },
+        "to": { "type": "integer", "minimum": 0, "description": "Largest number." },
+        "letters": { "type": "integer", "minimum": 1, "maximum": 9, "description": "This many letters." },
+        "set": { "type": "string", "minLength": 1, "description": "With letters: choose from these instead." },
+        "code": { "type": "string", "description": "Code from this list." },
+        "value": { "type": "string", "description": "With code: another column of the list." },
+        "gap": { "enum": [true], "description": "Gap, shown as a space." },
+        "rowBreak": { "enum": [true], "description": "Gap at which a plate with two rows changes the row." }
+      }
+    }
+  }
+}

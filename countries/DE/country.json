@@ -1,0 +1,138 @@
+{
+  "$schema": "../country-format-v1.schema.json",
+  "formatVersion": 1,
+  "code": "DE",
+  "name": {
+    "en": "Germany",
+    "de": "Deutschland",
+    "pl": "Niemcy"
+  },
+  "fonts": {
+    "plate": {
+      "file": "fonts/GL-Nummernschild-Mtl.ttf",
+      "capitalToJ": 1.0
+    }
+  },
+  "designs": {
+    "oneLine": {
+      "width": 520,
+      "height": 110,
+      "background": "images/PlateOneLine.png",
+      "mask": "images/PlateOneLine_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "plate",
+          "left": 49,
+          "right": 512,
+          "middle": 55,
+          "capitalHeight": 75,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "reduced": {
+      "width": 224,
+      "height": 114,
+      "background": "images/PlateReduced.png",
+      "mask": "images/PlateReduced_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "plate",
+          "left": 42,
+          "right": 216,
+          "middle": 30.5,
+          "capitalHeight": 43,
+          "colour": "#121212"
+        },
+        {
+          "show": "row2",
+          "font": "plate",
+          "left": 9,
+          "right": 215,
+          "middle": 83.5,
+          "capitalHeight": 43,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "motorcycle": {
+      "width": 190,
+      "height": 150,
+      "background": "images/PlateMotorcycle.png",
+      "mask": "images/PlateMotorcycle_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "plate",
+          "left": 45,
+          "right": 183,
+          "middle": 41,
+          "capitalHeight": 45,
+          "colour": "#121212"
+        },
+        {
+          "show": "row2",
+          "font": "plate",
+          "left": 8,
+          "right": 182,
+          "middle": 108,
+          "capitalHeight": 45,
+          "colour": "#121212"
+        }
+      ]
+    }
+  },
+  "slots": {
+    "Front": "oneLine",
+    "Rear": "oneLine",
+    "NarrowFront": "reduced",
+    "NarrowRear": "reduced",
+    "Motorcycle": "motorcycle"
+  },
+  "codeLists": {
+    "districts": {
+      "file": "codes/districts.csv"
+    }
+  },
+  "homeRegion": {
+    "list": "districts",
+    "label": {
+      "en": "Home district",
+      "de": "Zulassungsbezirk",
+      "pl": "Okręg rejestracji"
+    },
+    "default": "Berlin",
+    "share": 0.8
+  },
+  "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "forbidden": [
+    "^\\S+ (HJ|KZ|NS|SA|SS) ",
+    "^(H J|K Z|N S|S A|S S) ",
+    " (AH|HH) (18|88|1933)$"
+  ],
+  "numbers": {
+    "standard": [
+      { "weight": 5, "codeLength": [1, 2], "parts": [{"code": "districts"}, {"gap": true}, {"letters": 1}, {"gap": true}, {"from": 1, "to": 999}] },
+      { "weight": 10, "codeLength": [1, 2], "parts": [{"code": "districts"}, {"gap": true}, {"letters": 2}, {"gap": true}, {"from": 1, "to": 99}] },
+      { "weight": 45, "codeLength": [1, 2], "parts": [{"code": "districts"}, {"gap": true}, {"letters": 2}, {"gap": true}, {"from": 100, "to": 999}] },
+      { "weight": 15, "codeLength": [1, 2], "parts": [{"code": "districts"}, {"gap": true}, {"letters": 1}, {"gap": true}, {"from": 1000, "to": 9999}] },
+      { "weight": 25, "codeLength": [1, 2], "parts": [{"code": "districts"}, {"gap": true}, {"letters": 2}, {"gap": true}, {"from": 1000, "to": 9999}] },
+      { "weight": 10, "codeLength": [3], "parts": [{"code": "districts"}, {"gap": true}, {"letters": 1}, {"gap": true}, {"from": 1, "to": 999}] },
+      { "weight": 15, "codeLength": [3], "parts": [{"code": "districts"}, {"gap": true}, {"letters": 2}, {"gap": true}, {"from": 1, "to": 99}] },
+      { "weight": 55, "codeLength": [3], "parts": [{"code": "districts"}, {"gap": true}, {"letters": 2}, {"gap": true}, {"from": 100, "to": 999}] },
+      { "weight": 20, "codeLength": [3], "parts": [{"code": "districts"}, {"gap": true}, {"letters": 1}, {"gap": true}, {"from": 1000, "to": 9999}] }
+    ],
+    "narrow": [
+      { "weight": 20, "parts": [{"code": "districts"}, {"gap": true}, {"letters": 1}, {"gap": true}, {"from": 1, "to": 999}] },
+      { "weight": 30, "parts": [{"code": "districts"}, {"gap": true}, {"letters": 2}, {"gap": true}, {"from": 1, "to": 99}] },
+      { "weight": 50, "parts": [{"code": "districts"}, {"gap": true}, {"letters": 2}, {"gap": true}, {"from": 100, "to": 999}] }
+    ],
+    "motorcycle": [
+      { "weight": 20, "parts": [{"code": "districts"}, {"gap": true}, {"letters": 1}, {"gap": true}, {"from": 1, "to": 999}] },
+      { "weight": 30, "parts": [{"code": "districts"}, {"gap": true}, {"letters": 2}, {"gap": true}, {"from": 1, "to": 99}] },
+      { "weight": 50, "parts": [{"code": "districts"}, {"gap": true}, {"letters": 2}, {"gap": true}, {"from": 100, "to": 999}] }
+    ]
+  }
+}

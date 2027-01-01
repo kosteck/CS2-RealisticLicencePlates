@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+.claude/settings.local.json
+.mcp.json
+
+# Detector: local paths and third-party data stay out of git
+node_modules/
+tools/cs2-vehicle-plate-detector/work/
+vehicle-plate-positions/detected-vehicle-plates.csv
+
+# Private notes
+workshop/
+CLAUDE.local.md
+
+# .NET build output
+artifacts/
+bin/
+obj/
+src/RealisticLicencePlates/Library/

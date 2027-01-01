@@ -1,0 +1,258 @@
+{
+  "$schema": "../country-format-v1.schema.json",
+  "formatVersion": 1,
+  "code": "GB",
+  "name": {
+    "en": "United Kingdom",
+    "de": "Vereinigtes Königreich",
+    "pl": "Wielka Brytania"
+  },
+  "fonts": {
+    "car": {
+      "file": "fonts/BritishLicencePlate.ttf",
+      "capitalToJ": 1.0
+    },
+    "motorcycle": {
+      "file": "fonts/BritishLicencePlateMotorcycle.ttf",
+      "capitalToJ": 1.0
+    }
+  },
+  "designs": {
+    "front": {
+      "width": 520,
+      "height": 111,
+      "background": "images/GbFrontWhite.png",
+      "mask": "images/GbFrontWhite_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "car",
+          "left": 22,
+          "right": 498,
+          "middle": 55.5,
+          "capitalHeight": 79,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "rear": {
+      "width": 520,
+      "height": 111,
+      "background": "images/GbRearYellow.png",
+      "mask": "images/GbRearYellow_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "car",
+          "left": 22,
+          "right": 498,
+          "middle": 55.5,
+          "capitalHeight": 79,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "narrowFront": {
+      "width": 283,
+      "height": 111,
+      "background": "images/GbNarrowFrontWhite.png",
+      "mask": "images/GbNarrowFrontWhite_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "car",
+          "left": 11,
+          "right": 272,
+          "middle": 55.5,
+          "capitalHeight": 79,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "narrowRear": {
+      "width": 283,
+      "height": 111,
+      "background": "images/GbNarrowRearYellow.png",
+      "mask": "images/GbNarrowRearYellow_MaskMap.png",
+      "texts": [
+        {
+          "show": "number",
+          "font": "car",
+          "left": 11,
+          "right": 272,
+          "middle": 55.5,
+          "capitalHeight": 79,
+          "colour": "#121212"
+        }
+      ]
+    },
+    "motorcycle": {
+      "width": 189,
+      "height": 148,
+      "background": "images/GbMotorcycleYellow.png",
+      "mask": "images/GbMotorcycleYellow_MaskMap.png",
+      "texts": [
+        {
+          "show": "row1",
+          "font": "motorcycle",
+          "left": 9,
+          "right": 180,
+          "middle": 42,
+          "capitalHeight": 53,
+          "colour": "#121212"
+        },
+        {
+          "show": "row2",
+          "font": "motorcycle",
+          "left": 9,
+          "right": 180,
+          "middle": 106,
+          "capitalHeight": 53,
+          "colour": "#121212"
+        }
+      ]
+    }
+  },
+  "slots": {
+    "Front": "front",
+    "Rear": "rear",
+    "NarrowFront": "narrowFront",
+    "NarrowRear": "narrowRear",
+    "Motorcycle": "motorcycle"
+  },
+  "codeLists": {
+    "areas": {
+      "file": "codes/areas.csv"
+    }
+  },
+  "homeRegion": {
+    "list": "areas",
+    "label": {
+      "en": "Home area",
+      "de": "Region",
+      "pl": "Region"
+    },
+    "default": "London",
+    "share": 0.8
+  },
+  "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+  "forbidden": [
+    " (ARS|ASS|BNP|BUM|CNT|COK|CUM|DAM|FAG|FCK|FUC|FUK|GOD|GUN|JEW|KKK|NAZ|NGR|PAK|POO|RAP|RSE|SEX|SHT|SLT|SOD|TTY|TWT|WNK|WOG)$",
+    "^SS "
+  ],
+  "numbers": {
+    "standard": [
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "76"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "26"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "75"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "25"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "74"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "24"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "73"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "23"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "72"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "22"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "71"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "21"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "70"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "20"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "69"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "19"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "68"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "18"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "67"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "17"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "66"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "16"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "65"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "15"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "64"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "14"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "63"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "13"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "62"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "12"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "61"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "11"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "60"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "10"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "59"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "09"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "58"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "08"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "57"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "07"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "56"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "06"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "55"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "05"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "54"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "04"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "53"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "03"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "52"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "02"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "51"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"letters": 1, "set": "ABCDEFGHJKLMNPRSTVWXY"}, {"from": 21, "to": 999}, {"gap": true}, {"letters": 3, "set": "ABCDEFGHJKLMNOPRSTUVWXY"}] }
+    ],
+    "narrow": [
+      { "weight": 2, "parts": [{"letters": 2, "set": "ABCDEFGHJKLMNOPRSTUVWXY"}, {"gap": true}, {"from": 1, "to": 99}] },
+      { "weight": 1, "parts": [{"letters": 1, "set": "ABCDEFGHJKLMNOPRSTUVWXY"}, {"gap": true}, {"from": 100, "to": 999}] },
+      { "weight": 1, "parts": [{"from": 100, "to": 999}, {"gap": true}, {"letters": 1, "set": "ABCDEFGHJKLMNOPRSTUVWXY"}] }
+    ],
+    "motorcycle": [
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "76"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "26"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "75"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "25"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "74"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "24"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "73"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "23"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "72"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "22"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "71"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "21"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "70"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "20"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "69"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "19"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "68"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "18"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "67"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 165, "parts": [{"code": "areas"}, {"text": "17"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "66"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "16"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "65"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "15"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "64"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "14"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "63"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "13"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "62"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "12"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "61"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "11"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "60"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "10"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "59"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"code": "areas"}, {"text": "09"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "58"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "08"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "57"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "07"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "56"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "06"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "55"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "05"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "54"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "04"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "53"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "03"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "52"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "02"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 44, "parts": [{"code": "areas"}, {"text": "51"}, {"gap": true}, {"letters": 3}] },
+      { "weight": 120, "parts": [{"letters": 1, "set": "ABCDEFGHJKLMNPRSTVWXY"}, {"from": 21, "to": 999}, {"gap": true}, {"letters": 3, "set": "ABCDEFGHJKLMNOPRSTUVWXY"}] }
+    ]
+  }
+}
