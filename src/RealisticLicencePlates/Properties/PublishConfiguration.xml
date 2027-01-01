@@ -27,6 +27,12 @@ Write Everywhere draws the plates. There is nothing to import into a city. Turn 
 You can remove this mod at any time. Keep a copy of your save, turn the mod off, load the city and save it. The plates disappear, nothing else changes. Write Everywhere keeps a tiny unused entry in the save; it does no harm.
 
 Do you want to remove Write Everywhere too? Remove this mod first, then follow the advice of Write Everywhere.
+
+## Source code
+
+The source code is published on [GitHub](https://github.com/kosteck/CS2-RealisticLicencePlates) under the MIT licence, with exceptions listed there. Made with the help of Claude Code.
+
+Bug reports, vehicles and countries are welcome there.
 	</LongDescription>
 	<!-- Paths start at the project folder. -->
 	<Thumbnail Value="../../docs/cs2-rlp-visual-identity/cs2-rlp-paradox-mods-thumbnail.jpg" />
@@ -45,4 +51,7 @@ Do you want to remove Write Everywhere too? Remove this mod first, then follow t
 	<GameVersion Value="1.7.*" />
 	<ChangeLog Value="First public version: licence plates of Poland, Germany, the United Kingdom, Ukraine and the fictional Chirperland, with a page for placing plates on more vehicles and for making your own country." />
 	<Dependency Id="92908" />
+	<ExternalLink Type="github" Url="https://github.com/kosteck/CS2-RealisticLicencePlates" />
+	<ExternalLink Type="discord" Url="https://discord.com/channels/1024242828114673724/1588649866266157127" />
+	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/realistic-licence-plates-for-vehicles-every-vehicle-has-its-own-number-made-by-the-rules-of-the-country-you-choose.1959381/" />
 </Publish>
